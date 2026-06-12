@@ -1,0 +1,31 @@
+# === Maven / Java ===
+target/
+!.m2/
+*.class
+*.jar
+*.war
+
+# === IDE ===
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+
+# === OS ===
+.DS_Store
+Thumbs.db
+
+# === Logs ===
+logs/
+*.log
+
+# === Environment (敏感信息不上传) ===
+.env
+**/.env
+
+# === Temporary ===
+*.tmp
+*.bak
+*.swp
+*~

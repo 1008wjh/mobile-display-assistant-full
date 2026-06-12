@@ -1,0 +1,48 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: admin-module
+  datasource:
+    url: jdbc:mysql://localhost:3306/mobile_display_assistant?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: mxz070116
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password: mxz070116
+      database: 0
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 20MB
+
+app:
+  module-type: admin
+  admin:
+    lock-duration-seconds: 60
+    max-fail-attempts: 5
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: isDeleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+  type-aliases-package: com.mobile.assistant.admin.entity
+
+jwt:
+  secret: 9mX2vQ7pL4nT8kR1wZ6sH3dF0cJ5uB2y
+  expire-hours: 168
+
+logging:
+  level:
+    root: INFO
+    com.mobile.assistant: DEBUG

@@ -1,0 +1,65 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+jwt:
+  secret: ${JWT_SECRET:9mX2vQ7pL4nT8kR1wZ6sH3dF0cJ5uB2y}
+  expire-hours: 168
+
+spring:
+  datasource:
+    url: jdbc:mysql://${DB_HOST:mysql}:${DB_PORT:3306}/${DB_NAME:mobile_display_assistant}?useUnicode=true&characterEncoding=utf8&useSSL=true&serverTimezone=Asia/Shanghai&rewriteBatchedStatements=true&allowPublicKeyRetrieval=true
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:mxz070116}
+    hikari:
+      maximum-pool-size: 50
+      minimum-idle: 10
+  data:
+    redis:
+      host: ${REDIS_HOST:redis}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:mxz070116}
+      database: 0
+      timeout: 3000ms
+      lettuce:
+        pool:
+          max-active: 20
+          max-idle: 10
+          min-idle: 5
+      max-wait: -1ms
+
+wechat:
+  appid: ${WECHAT_APPID:wx84e4934cee5dfe92}
+  secret: ${WECHAT_SECRET:b8285de958e937bc70b6f27412563643}
+
+tencent:
+  im:
+    app-id: ${IM_APP_ID:1600143611}
+    secret-key: ${IM_SECRET_KEY:f2a23c7dc68c72072e1313e5b034687009826e8efbc86278322a203c63514b29}
+    callback-url: ${IM_CALLBACK_URL:http://localhost:8080/v1/im/webhook}
+    callback-token: ${IM_CALLBACK_TOKEN:dev_token_12345}
+    callback-enabled: true
+    sensitive-word:
+      enabled: true
+      mode: REPLACE
+      replacement: ***
+
+tencent-im:
+  sdk-app-id: ${IM_APP_ID:1600143611}
+  secret-key: ${IM_SECRET_KEY:f2a23c7dc68c72072e1313e5b034687009826e8efbc86278322a203c63514b29}
+  expire-seconds: 604800
+  callback-url: ${IM_CALLBACK_URL:http://localhost:8080/v1/im/webhook}
+  callback-token: ${IM_CALLBACK_TOKEN:dev_token_12345}
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.nologging.NoLoggingImpl
+
+logging:
+  level:
+    com.mobile.assistant: INFO
+    org.springframework.web: WARN
+  file:
+    name: /var/log/mobile-assistant/application.log

@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.mobile.assistant.merchant.phone.mapper.MerchantPhoneItemMapper">
+
+    <!-- 聚合详情结果映射：merchant_offer + product_spu 两层数据 -->
+    <resultMap id="phoneItemDetailMap" type="com.mobile.assistant.merchant.phone.vo.PhoneItemDetailVO">
+        <id     property="itemId"           column="item_id"/>
+        <id     property="spuId"            column="spu_id"/>
+        <result property="sellerId"         column="seller_id"/>
+        <result property="price"            column="price"/>
+        <result property="originalPrice"    column="original_price"/>
+        <result property="stock"            column="stock"/>
+        <result property="conditionLevel"   column="condition_level"/>
+        <result property="conditionDesc"    column="condition_desc"/>
+        <result property="dynamicAttributes" column="dynamic_attributes"/>
+        <result property="skuSpecs"         column="sku_specs"/>
+        <result property="description"      column="description"/>
+        <result property="images"           column="images"/>
+        <result property="tags"             column="tags"/>
+        <result property="views"            column="views"/>
+        <result property="collections"      column="collections"/>
+        <result property="status"           column="status"/>
+        <result property="rejectReason"     column="reject_reason"/>
+        <result property="submitCount"      column="submit_count"/>
+        <result property="createdAt"        column="created_at"/>
+        <result property="brand"            column="brand"/>
+        <result property="model"            column="model"/>
+        <result property="categoryId"       column="category_id"/>
+        <result property="categoryName"     column="category_name"/>
+    </resultMap>
+
+    <!-- 根据 itemId 聚合查询：merchant_offer + product_spu + category -->
+    <select id="selectDetailById" resultMap="phoneItemDetailMap">
+        SELECT
+            i.id                AS item_id,
+            i.spu_id,
+            i.seller_id,
+            i.price,
+            i.original_price,
+            i.stock,
+            i.condition_level,
+            i.condition_desc,
+            i.dynamic_attributes,
+            i.sku_specs,
+            i.description,
+            i.images,
+            i.tags,
+            i.views,
+            i.collections,
+            i.status,
+            COALESCE(
+                NULLIF(i.reject_reason, ''),
+                (
+                    SELECT pr.reason
+                    FROM punishment_records pr
+                    WHERE pr.related_phone_id = i.id
+                      AND pr.target_type = 'merchant_phone'
+                    ORDER BY pr.created_at DESC
+                    LIMIT 1
+                )
+            ) AS reject_reason,
+            i.submit_count,
+            i.created_at,
+            s.brand,
+            s.model,
+            s.category_id,
+            IFNULL(c.name, '')  AS category_name
+        FROM merchant_offer i
+        INNER JOIN product_spu s ON s.id = i.spu_id
+        LEFT  JOIN category c    ON c.id = s.category_id
+        WHERE i.id = #{itemId}
+          AND i.is_deleted = 0
+    </select>
+
+    <!-- 按商家+状态分页查询列表 -->
+    <select id="selectListBySeller" resultMap="phoneItemDetailMap">
+        SELECT
+            i.id                AS item_id,
+            i.spu_id,
+            i.seller_id,
+            i.price,
+            i.original_price,
+            i.stock,
+            i.condition_level,
+            i.condition_desc,
+            i.dynamic_attributes,
+            i.sku_specs,
+            i.description,
+            i.images,
+            i.tags,
+            i.views,
+            i.collections,
+            i.status,
+            COALESCE(
+                NULLIF(i.reject_reason, ''),
+                (
+                    SELECT pr.reason
+                    FROM punishment_records pr
+                    WHERE pr.related_phone_id = i.id
+                      AND pr.target_type = 'merchant_phone'
+                    ORDER BY pr.created_at DESC
+                    LIMIT 1
+                )
+            ) AS reject_reason,
+            i.submit_count,
+            i.created_at,
+            s.brand,
+            s.model,
+            s.category_id,
+            IFNULL(c.name, '')  AS category_name
+        FROM merchant_offer i
+        INNER JOIN product_spu s ON s.id = i.spu_id
+        LEFT  JOIN category c    ON c.id = s.category_id
+        WHERE i.seller_id = #{sellerId}
+          AND i.is_deleted = 0
+          <choose>
+            <when test="status != null and status == 2">
+              AND i.status IN (2, 6)
+            </when>
+            <when test="status != null">
+              AND i.status = #{status}
+            </when>
+          </choose>
+        ORDER BY i.created_at DESC
+        LIMIT #{limit} OFFSET #{offset}
+    </select>
+
+    <!-- 按商家+状态统计总数 -->
+    <select id="countBySeller" resultType="int">
+        SELECT COUNT(*)
+        FROM merchant_offer i
+        WHERE i.seller_id = #{sellerId}
+          AND i.is_deleted = 0
+          <choose>
+            <when test="status != null and status == 2">
+              AND i.status IN (2, 6)
+            </when>
+            <when test="status != null">
+              AND i.status = #{status}
+            </when>
+          </choose>
+    </select>
+
+    <!-- 按商家+关键字搜索（品牌/型号模糊匹配） -->
+    <select id="searchBySeller" resultMap="phoneItemDetailMap">
+        SELECT
+            i.id                AS item_id,
+            i.spu_id,
+            i.seller_id,
+            i.price,
+            i.original_price,
+            i.stock,
+            i.condition_level,
+            i.condition_desc,
+            i.dynamic_attributes,
+            i.sku_specs,
+            i.description,
+            i.images,
+            i.tags,
+            i.views,
+            i.collections,
+            i.status,
+            COALESCE(
+                NULLIF(i.reject_reason, ''),
+                (
+                    SELECT pr.reason
+                    FROM punishment_records pr
+                    WHERE pr.related_phone_id = i.id
+                      AND pr.target_type = 'merchant_phone'
+                    ORDER BY pr.created_at DESC
+                    LIMIT 1
+                )
+            ) AS reject_reason,
+            i.submit_count,
+            i.created_at,
+            s.brand,
+            s.model,
+            s.category_id,
+            IFNULL(c.name, '')  AS category_name
+        FROM merchant_offer i
+        INNER JOIN product_spu s ON s.id = i.spu_id
+        LEFT  JOIN category c    ON c.id = s.category_id
+        WHERE i.seller_id = #{sellerId}
+          AND i.is_deleted = 0
+          <choose>
+            <when test="status != null and status == 2">
+              AND i.status IN (2, 6)
+            </when>
+            <when test="status != null">
+              AND i.status = #{status}
+            </when>
+          </choose>
+          <if test="keyword != null and keyword != ''">
+            AND (
+                  s.brand LIKE CONCAT('%', #{keyword}, '%')
+                  OR s.model LIKE CONCAT('%', #{keyword}, '%')
+            )
+          </if>
+        ORDER BY i.created_at DESC
+        LIMIT #{limit} OFFSET #{offset}
+    </select>
+
+    <!-- 按商家+关键字统计匹配总数 -->
+    <select id="countBySearch" resultType="int">
+        SELECT COUNT(*)
+        FROM merchant_offer i
+        INNER JOIN product_spu s ON s.id = i.spu_id
+        WHERE i.seller_id = #{sellerId}
+          AND i.is_deleted = 0
+          <choose>
+            <when test="status != null and status == 2">
+              AND i.status IN (2, 6)
+            </when>
+            <when test="status != null">
+              AND i.status = #{status}
+            </when>
+          </choose>
+          <if test="keyword != null and keyword != ''">
+            AND (
+                  s.brand LIKE CONCAT('%', #{keyword}, '%')
+                  OR s.model LIKE CONCAT('%', #{keyword}, '%')
+            )
+          </if>
+    </select>
+
+</mapper>

@@ -1,0 +1,87 @@
+server:
+  port: 8082
+
+app:
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:*,http://127.0.0.1:*}
+
+spring:
+  application:
+    name: user-module
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:mobile_display_assistant}?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:mxz070116}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:mxz070116}
+      database: 0
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 20MB
+  # Spring AI - 智谱 GLM
+  ai:
+    model:
+      chat: ${AI_CHAT_MODEL:zhipuai}
+      embedding: ${AI_EMBEDDING_MODEL:none}
+      image: ${AI_IMAGE_MODEL:none}
+    zhipuai:
+      api-key: ${ZHIPU_API_KEY:0a83ef6f160e49a3a0f4e94a2a546eab.7aGE6Rjx2W7ZbEMq}
+      chat:
+        options:
+          model: glm-4-flash
+          temperature: 0.7
+          max-tokens: 2048
+        stream: true  # 启用流式输出
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    # log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: isDeleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+  type-aliases-package: com.mobile.assistant.*.entity
+
+jwt:
+  secret: ${JWT_SECRET_USER:9mX2vQ7pL4nT8kR1wZ6sH3dF0cJ5uB2y}
+  expire-hours: 168
+
+cos:
+  secret-id: ${COS_SECRET_ID:你的_COS_SECRET_ID}
+  secret-key: ${COS_SECRET_KEY:你的_COS_SECRET_KEY}
+  region: ap-beijing
+  bucket: displayphone-1254057461
+  domain: https://displayphone-1254057461.cos.ap-beijing.myqcloud.com
+
+wechat:
+  appid: ${WECHAT_APPID:wx2fea39e393d881f5}
+  secret: ${WECHAT_SECRET:75f5d849c20660d4ed3b26e8026f3a99}
+
+sms:
+  app-key: ${SMS_APP_KEY:0b7c3395e652840bc2ade53e1214dec1}
+  tpl-id: 274299
+  var-name: code
+  dev-mode: ${SMS_DEV_MODE:false}
+
+tencent-im:
+  sdk-app-id: 1600143611
+  secret-key: ${IM_SECRET_KEY:f2a23c7dc68c72072e1313e5b034687009826e8efbc86278322a203c63514b29}
+  expire-seconds: 604800
+  callback-token: ${IM_CALLBACK_TOKEN:dev_token_12345}
+  callback-url: ${IM_CALLBACK_URL:http://localhost:8080/v1/im/webhook}
+
+logging:
+  level:
+    root: INFO
+    com.mobile.assistant: DEBUG
+    org.springframework.web: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] [%X{traceId}] %-5level %logger{36} - %msg%n"

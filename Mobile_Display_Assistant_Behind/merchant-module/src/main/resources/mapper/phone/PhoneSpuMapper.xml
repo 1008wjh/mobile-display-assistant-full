@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.mobile.assistant.merchant.phone.mapper.PhoneSpuMapper">
+
+    <select id="searchByKeyword" resultType="com.mobile.assistant.merchant.dict.vo.SpuSearchResultVO">
+        SELECT s.id, s.brand, s.model,
+               CONCAT(s.brand, ' ', s.model) AS name,
+               s.category_id AS categoryId,
+               c.name AS categoryName,
+               s.official_price AS officialPrice,
+               s.official_images AS officialImages,
+               s.source AS source,
+               s.verification_status AS verificationStatus
+        FROM product_spu s
+        LEFT JOIN category c ON s.category_id = c.id
+        WHERE s.status = 1
+          AND s.verification_status = 1
+          AND (s.brand LIKE CONCAT('%', #{keyword}, '%')
+               OR s.model LIKE CONCAT('%', #{keyword}, '%'))
+        ORDER BY s.id DESC
+        LIMIT 20
+    </select>
+
+    <!-- 商家端：本人提交的 SPU 审核记录，带驳回原因（取最新一条 SPU_REJECT 日志） -->
+    <resultMap id="merchantSpuAuditMap" type="com.mobile.assistant.merchant.dict.vo.MerchantSpuAuditItemVO">
+        <id property="id" column="id"/>
+        <result property="brand" column="brand"/>
+        <result property="model" column="model"/>
+        <result property="name" column="name"/>
+        <result property="categoryId" column="categoryId"/>
+        <result property="categoryName" column="categoryName"/>
+        <result property="officialPrice" column="officialPrice"/>
+        <result property="coverImage" column="coverImage"/>
+        <result property="officialImages" column="officialImages"/>
+        <result property="verificationStatus" column="verificationStatus"/>
+        <result property="rejectReason" column="rejectReason"/>
+        <result property="submittedAt" column="submittedAt"/>
+        <result property="updatedAt" column="updatedAt"/>
+    </resultMap>
+
+    <sql id="merchantSpuAuditColumns">
+        ps.id, ps.brand, ps.model,
+        CONCAT(ps.brand, ' ', ps.model) AS name,
+        ps.category_id AS categoryId,
+        c.name AS categoryName,
+        ps.official_price AS officialPrice,
+        ps.official_images AS officialImages,
+        ps.verification_status AS verificationStatus,
+        ps.created_at AS submittedAt,
+        ps.updated_at AS updatedAt,
+        JSON_UNQUOTE(JSON_EXTRACT(ps.official_images, '$[0]')) AS coverImage,
+        (SELECT REPLACE(al.detail, '驳回原因: ', '')
+         FROM audit_logs al
+         WHERE al.target_type = 'spu' AND al.target_id = ps.id AND al.action = 'SPU_REJECT'
+         ORDER BY al.id DESC LIMIT 1) AS rejectReason
+    </sql>
+
+    <sql id="merchantSpuAuditFromWhere">
+        FROM product_spu ps
+        LEFT JOIN category c ON c.id = ps.category_id
+        WHERE ps.source = 'merchant'
+          AND ps.created_by = #{creatorId}
+          <if test="status != null">
+              AND ps.verification_status = #{status}
+          </if>
+          <if test="keyword != null and keyword != ''">
+              AND (
+                  ps.brand LIKE CONCAT('%', #{keyword}, '%')
+                  OR ps.model LIKE CONCAT('%', #{keyword}, '%')
+                  OR c.name LIKE CONCAT('%', #{keyword}, '%')
+              )
+          </if>
+    </sql>
+
+    <select id="listMySubmissions" resultMap="merchantSpuAuditMap">
+        SELECT
+        <include refid="merchantSpuAuditColumns"/>
+        <include refid="merchantSpuAuditFromWhere"/>
+        ORDER BY ps.created_at DESC
+        LIMIT #{limit} OFFSET #{offset}
+    </select>
+
+    <select id="countMySubmissions" resultType="int">
+        SELECT COUNT(1)
+        <include refid="merchantSpuAuditFromWhere"/>
+    </select>
+
+    <select id="getMySubmission" resultMap="merchantSpuAuditMap">
+        SELECT
+        <include refid="merchantSpuAuditColumns"/>
+        <include refid="merchantSpuAuditFromWhere"/>
+        AND ps.id = #{id}
+        LIMIT 1
+    </select>
+
+</mapper>
