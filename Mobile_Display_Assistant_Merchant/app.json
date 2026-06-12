@@ -1,0 +1,57 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/home/home",
+    "pages/inventory/inventory",
+    "pages/publish/publish",
+    "pages/messages/messages",
+    "pages/profile/profile",
+    "pages/phone-detail/phone-detail",
+    "pages/chat/chat",
+    "pages/user-home/user-home",
+    "pages/apply/apply",
+    "pages/settings/settings",
+    "pages/apply-status/apply-status",
+    "pages/shop-info/shop-info",
+    "pages/shop-poster/shop-poster",
+    "pages/service-agreement/service-agreement",
+    "pages/privacy-policy/privacy-policy",
+    "pages/spu-audit/spu-audit"
+  ],
+  "window": {
+    "navigationBarTitleText": "太和商家端",
+    "navigationBarBackgroundColor": "#2f6df6",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#edf5ff"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#8E8E93",
+    "selectedColor": "#2f6df6",
+    "backgroundColor": "#ffffff",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/inventory/inventory",
+        "text": "货源"
+      },
+      {
+        "pagePath": "pages/publish/publish",
+        "text": "发布"
+      },
+      {
+        "pagePath": "pages/messages/messages",
+        "text": "消息"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

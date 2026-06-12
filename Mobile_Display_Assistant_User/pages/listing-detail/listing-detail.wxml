@@ -1,0 +1,110 @@
+<view class="detail-page" wx:if="{{phone}}">
+
+  <!-- 顶部导航 -->
+  <view class="detail-nav" style="height: {{navBarHeight}}px; padding-top: {{statusBarHeight}}px;">
+    <view class="detail-nav-content">
+      <view class="detail-nav-back" bindtap="goBack">
+        <view class="detail-nav-back-icon"></view>
+      </view>
+      <text class="detail-nav-title">{{detailTitle}}</text>
+    </view>
+  </view>
+
+  <scroll-view class="detail-scroll" scroll-y enhanced show-scrollbar="{{true}}">
+    <!-- 图片轮播 -->
+    <swiper class="image-swiper" indicator-dots="{{images.length > 1}}" indicator-color="rgba(255,255,255,0.5)" indicator-active-color="#FFFFFF" current="{{currentImageIndex}}" bindchange="onImageChange" autoplay circular>
+      <swiper-item wx:for="{{images}}" wx:key="*this">
+        <image class="swiper-img" src="{{item}}" mode="aspectFill" bindtap="previewImage" data-src="{{item}}"></image>
+      </swiper-item>
+      <swiper-item wx:if="{{!images.length}}">
+        <image class="swiper-img" src="/assets/default-phone.png" mode="aspectFill"></image>
+      </swiper-item>
+    </swiper>
+
+    <!-- 价格与状态 -->
+    <view class="price-section">
+      <view class="price-row">
+        <view class="price-display">
+          <text class="price-symbol">¥</text>
+          <text class="price-value">{{phone.price}}</text>
+        </view>
+        <view class="original-price" wx:if="{{phone.originalPrice}}">新机参考 ¥{{phone.originalPrice}}</view>
+      </view>
+      <view class="status-tag status-{{phone.status}}">{{phone.statusText}}</view>
+    </view>
+
+    <!-- 机型信息 -->
+    <view class="detail-card">
+      <view class="card-title">机型信息</view>
+      <view class="info-row">
+        <text class="info-label">品牌型号</text>
+        <text class="info-value">{{phone.deviceName}}</text>
+      </view>
+      <view class="info-row" wx:if="{{categoryName}}">
+        <text class="info-label">商品类目</text>
+        <text class="info-value">{{categoryName}}</text>
+      </view>
+      <block wx:if="{{specItems.length}}">
+        <view class="info-row" wx:for="{{specItems}}" wx:key="key">
+          <text class="info-label">{{item.label}}</text>
+          <text class="info-value">{{item.value}}</text>
+        </view>
+      </block>
+    </view>
+
+    <!-- 机器实况（按类目动态渲染） -->
+    <view class="detail-card" wx:if="{{attributeItems.length || phone.conditionText || phone.conditionDesc}}">
+      <view class="card-title">机器实况</view>
+      <view class="info-row" wx:if="{{phone.conditionText}}">
+        <text class="info-label">设备成色</text>
+        <text class="info-value">{{phone.conditionText}}</text>
+      </view>
+      <view class="info-row" wx:if="{{phone.conditionDesc}}">
+        <text class="info-label">成色描述</text>
+        <text class="info-value">{{phone.conditionDesc}}</text>
+      </view>
+      <view class="info-row" wx:for="{{attributeItems}}" wx:key="key">
+        <text class="info-label">{{item.label}}</text>
+        <text class="info-value">{{item.valueWithUnit}}</text>
+      </view>
+    </view>
+
+    <!-- 商品描述 -->
+    <view class="detail-card" wx:if="{{phone.description}}">
+      <view class="card-title">商品描述</view>
+      <view class="description-text">{{phone.description}}</view>
+    </view>
+
+    <!-- 浏览数据 -->
+    <view class="detail-card">
+      <view class="stats-row">
+        <view class="stat-item">
+          <text class="stat-text">浏览 {{phone.views}} 次</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-text">收藏 {{phone.collections}} 次</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="detail-scroll-spacer"></view>
+  </scroll-view>
+
+  <!-- 底部操作 -->
+  <view class="bottom-actions user-actions">
+    <view class="action-fav" bindtap="toggleFavorite">
+      <text class="fav-star {{favorited ? 'fav-active' : ''}}">{{favorited ? '★' : '☆'}}</text>
+      <text class="fav-count {{favorited ? 'fav-count-active' : ''}}">{{favoriteCountText}}</text>
+    </view>
+    <view class="btn-primary action-btn user-action-btn {{cartAdded ? 'is-added' : ''}}" bindtap="addToCart">{{cartAdded ? '已加入购物车' : '加入购物车'}}</view>
+    <view class="btn-primary action-btn user-action-btn" bindtap="contactMerchant">联系商家</view>
+  </view>
+</view>
+
+<view wx:elif="{{loading}}" class="loading-state">
+  <text>加载中...</text>
+</view>
+
+<view wx:else class="loading-state">
+  <text>商品不存在或已下架</text>
+</view>

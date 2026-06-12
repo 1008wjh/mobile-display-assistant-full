@@ -1,0 +1,396 @@
+<view class="container">
+  <!-- SPU 搜索步骤 -->
+  <view class="spu-search-step" wx:if="{{spuSearchStep}}">
+    <view class="spu-search-header">
+      <view class="spu-search-back" bindtap="onSpuSearchBack" wx:if="{{selectedSpu}}">
+        <text class="back-icon">←</text>
+      </view>
+      <view class="spu-search-title">选择商品</view>
+    </view>
+    <view class="spu-search-box">
+      <input class="spu-search-input" placeholder="搜索品牌或型号" value="{{spuSearchKeyword}}"
+        bindinput="onSpuSearchInput" bindconfirm="onSpuSearchConfirm" confirm-type="search" />
+      <view class="spu-search-btn" bindtap="onSpuSearchConfirm">搜索</view>
+    </view>
+    <view class="spu-results">
+      <view class="spu-result-item" wx:for="{{spuSearchResults}}" wx:key="id"
+        bindtap="onSpuSelect" data-index="{{index}}">
+        <view class="spu-result-info">
+          <text class="spu-result-name">{{item.name}}</text>
+          <text class="spu-result-category">{{item.categoryName}}</text>
+          <text class="spu-result-price" wx:if="{{item.officialPrice}}">官方价 ¥{{item.officialPrice}}</text>
+        </view>
+        <text class="spu-result-arrow">›</text>
+      </view>
+      <view wx:if="{{spuSearchKeyword && spuSearchResults.length === 0}}" class="spu-empty-hint">
+        未找到相关机型，请尝试其他关键词
+        <view class="create-spu-entry" bindtap="onShowCreateSpuPanel">提交新机型</view>
+      </view>
+      <view wx:if="{{!spuSearchKeyword}}" class="spu-empty-hint">
+        输入品牌或型号开始搜索
+      </view>
+
+      <view class="create-spu-panel" wx:if="{{showCreateSpuPanel}}">
+        <view class="create-spu-title">新机型入库</view>
+        <picker mode="selector" bindchange="onCreateSpuCategoryChange" value="{{newSpuCategoryIndex}}" range="{{categoryList}}" range-key="name">
+          <view class="create-spu-field">{{newSpuForm.categoryText || '请选择类目'}}</view>
+        </picker>
+        <input class="create-spu-input" placeholder="品牌，如 Apple、华为" data-field="brand" value="{{newSpuForm.brand}}" bindinput="onNewSpuInput" />
+        <input class="create-spu-input" placeholder="型号，如 iPhone 16 Pro Max" data-field="model" value="{{newSpuForm.model}}" bindinput="onNewSpuInput" />
+        <input class="create-spu-input" type="digit" placeholder="官方指导价" data-field="officialPrice" value="{{newSpuForm.officialPrice}}" bindinput="onNewSpuInput" />
+        <view class="official-image-grid">
+          <block wx:for="{{newSpuOfficialImages}}" wx:key="*this">
+            <view class="official-image-item">
+              <image src="{{item}}" mode="aspectFill" class="official-img"></image>
+              <view class="delete-btn" catchtap="onDeleteOfficialImage" data-index="{{index}}">×</view>
+            </view>
+          </block>
+          <view class="official-upload-btn" bindtap="onChooseOfficialImage" wx:if="{{newSpuOfficialImages.length < 6}}">
+            <text>上传标准图</text>
+          </view>
+        </view>
+        <view class="create-spu-submit" bindtap="onCreateSpuSubmit">提交新机型审核</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 主表单区域 -->
+  <view class="form-box" wx:if="{{!spuSearchStep}}">
+    <view class="form-title" wx:if="{{isEditMode}}">编辑货源</view>
+
+    <view class="publish-mode-tabs" wx:if="{{!isEditMode && !isSpuAuditEditMode}}">
+      <view class="publish-mode-tab {{activePublishTab === 'goods' ? 'active' : ''}}" data-tab="goods" bindtap="switchPublishTab">
+        发布新货源
+      </view>
+      <view class="publish-mode-tab {{activePublishTab === 'spu' ? 'active' : ''}}" data-tab="spu" bindtap="switchPublishTab">
+        发布新机型
+      </view>
+    </view>
+
+    <block wx:if="{{activePublishTab === 'goods' || isEditMode}}">
+
+    <!-- 已选 SPU 信息 -->
+    <view class="selected-spu-bar" wx:if="{{selectedSpu && !isEditMode}}">
+      <view class="selected-spu-info">
+        <text class="selected-spu-name">{{selectedSpu.name}}</text>
+        <text class="selected-spu-category">{{selectedSpu.categoryName}}</text>
+        <text class="selected-spu-price" wx:if="{{officialPrice}}">官方价 ¥{{officialPrice}}</text>
+      </view>
+      <view class="selected-spu-change" bindtap="onReselectSpu">更换</view>
+    </view>
+
+    <view class="official-preview" wx:if="{{officialImages.length > 0}}">
+      <text class="official-preview-title">标准图</text>
+      <scroll-view scroll-x class="official-preview-scroll" show-scrollbar="{{false}}">
+        <image class="official-preview-img" wx:for="{{officialImages}}" wx:key="*this" src="{{item}}" mode="aspectFill" />
+      </scroll-view>
+    </view>
+
+    <!-- ==================== 商品类目 ==================== -->
+    <picker mode="selector" bindchange="onCategoryChange" value="{{categoryIndex}}" range="{{categoryList}}" range-key="name">
+      <view class="form-item">
+        <view class="item-label">商品类目 <text class="require">*</text></view>
+        <view class="picker-value {{categoryText ? '' : 'placeholder'}}">
+          {{categoryText || '请选择商品类目'}}
+        </view>
+      </view>
+    </picker>
+
+    <!-- ==================== 机型信息 (SPU) - 使用 picker 选择 ==================== -->
+    <view class="section-header">
+      <text class="section-title">机型信息</text>
+      <text class="section-tag">SPU</text>
+    </view>
+
+    <!-- 品牌选择 -->
+    <picker mode="selector" bindchange="onBrandChange" value="{{brandIndex}}" range="{{brandRange}}" disabled="{{!categoryId || brandRange.length === 0}}">
+      <view class="form-item">
+        <view class="item-label">品牌 <text class="require">*</text></view>
+        <view class="picker-value {{brandText ? '' : 'placeholder'}}">
+          {{brandText || (categoryId ? (brandRange.length > 0 ? '请选择品牌' : '暂无品牌数据') : '请先选择类目')}}
+        </view>
+      </view>
+    </picker>
+
+    <!-- 型号选择 -->
+    <picker mode="selector" bindchange="onModelChange" value="{{modelIndex}}" range="{{modelRange}}" disabled="{{!brandText || modelRange.length === 0}}">
+      <view class="form-item">
+        <view class="item-label">型号 <text class="require">*</text></view>
+        <view class="picker-value {{modelText ? '' : 'placeholder'}}">
+          {{modelText || (brandText ? (modelRange.length > 0 ? '请选择型号' : '暂无型号数据') : '请先选择品牌')}}
+        </view>
+      </view>
+    </picker>
+
+    <!-- 官方指导价（原价） -->
+    <view class="form-item" bindtap="onFieldFocusTap" data-focus="officialPrice">
+      <view class="item-label">官方指导价 <text class="require">*</text></view>
+      <view class="price-input-wrapper">
+        <text class="price-symbol">¥</text>
+        <input class="price-input" type="digit" placeholder="新机官方价格" placeholder-class="placeholder" value="{{officialPrice}}" bindinput="onOfficialPriceInput" focus="{{focusField === 'officialPrice'}}" bindblur="onFieldBlur" />
+      </view>
+    </view>
+
+    <!-- ==================== 规格信息 (SKU) - 动态渲染 ==================== -->
+    <block wx:if="{{skuAttributes.length > 0}}">
+      <!-- SKU 属性 -->
+      <view class="section-header">
+        <text class="section-title">规格信息</text>
+        <text class="section-tag">SKU</text>
+      </view>
+
+      <block wx:for="{{skuAttributes}}" wx:key="attrKey">
+          <!-- picker 类型：枚举选择 -->
+          <picker
+            wx:if="{{item.inputType === 'picker'}}"
+            mode="selector"
+            bindchange="onDynamicPickerChange"
+            data-key="{{item.attrKey}}"
+            value="{{item.currentIndex}}"
+            range="{{item.options}}"
+          >
+            <view class="form-item">
+              <view class="item-label">
+                {{item.attrName}}
+                <text class="require" wx:if="{{item.isRequired}}">*</text>
+              </view>
+              <view class="picker-value {{dynamicFormData[item.attrKey] ? '' : 'placeholder'}}">
+                {{dynamicFormData[item.attrKey] || item.placeholder || '请选择'}}
+              </view>
+            </view>
+          </picker>
+
+          <!-- text/number 类型：文本或数字输入 -->
+          <view class="form-item" wx:if="{{item.inputType === 'text' || item.inputType === 'number'}}" bindtap="onFieldFocusTap" data-focus="{{item.attrKey}}">
+            <view class="item-label">
+              {{item.attrName}}
+              <text class="require" wx:if="{{item.isRequired}}">*</text>
+            </view>
+            <view class="price-input-wrapper">
+              <input
+                class="price-input"
+                type="{{item.inputType}}"
+                placeholder="{{item.placeholder || '请输入'}}"
+                placeholder-class="placeholder"
+                value="{{dynamicFormData[item.attrKey]}}"
+                bindinput="onDynamicInput"
+                data-key="{{item.attrKey}}"
+                focus="{{focusField === item.attrKey}}"
+                bindblur="onFieldBlur"
+              />
+              <text class="unit-text" wx:if="{{item.unit}}">{{item.unit}}</text>
+            </view>
+          </view>
+      </block>
+    </block>
+
+    <!-- 未选择类目时的提示 -->
+    <view class="form-item" wx:if="{{!categoryId}}">
+      <view class="item-label">规格信息</view>
+      <view class="placeholder-text">请先选择商品类目</view>
+    </view>
+
+    <!-- ==================== 机器实况 (Item) ==================== -->
+    <view class="section-header">
+      <text class="section-title">机器实况</text>
+      <text class="section-tag">Item</text>
+    </view>
+
+    <view class="config-row">
+      <picker class="config-cell flex-1" mode="selector" bindchange="onConditionChange" value="{{conditionIndex}}" range="{{conditionRange}}">
+        <view class="form-item">
+          <view class="item-label">设备成色 <text class="require">*</text></view>
+          <view class="picker-value {{conditionText ? '' : 'placeholder'}}">
+            {{conditionText || '请选择成色'}}
+          </view>
+        </view>
+      </picker>
+
+      <view class="form-item flex-1 ml-20" bindtap="onFieldFocusTap" data-focus="price">
+        <view class="item-label">出售价格 <text class="require">*</text></view>
+        <view class="price-input-wrapper">
+          <text class="price-symbol">¥</text>
+          <input class="price-input" type="digit" placeholder="0.00" placeholder-class="placeholder" value="{{price}}" bindinput="onPriceInput" focus="{{focusField === 'price'}}" bindblur="onFieldBlur" />
+        </view>
+      </view>
+    </view>
+
+    <view class="form-item" bindtap="onFieldFocusTap" data-focus="description">
+      <view class="item-label">货源描述 <text class="require">*</text></view>
+      <textarea class="desc-input" placeholder="请详细描述商品的外观磨损、屏幕情况、是否有拆修历史、配件是否齐全等..." placeholder-class="placeholder" value="{{description}}" bindinput="onDescInput" maxlength="200" disable-default-padding="true" focus="{{focusField === 'description'}}" bindblur="onFieldBlur"></textarea>
+      <view class="word-count">{{description.length}}/200</view>
+    </view>
+
+    <view class="upload-section">
+      <view class="item-label">实拍照片 <text class="require">*</text> <text class="sub-label">(最多6张)</text></view>
+      <view class="image-grid">
+        <block wx:for="{{images}}" wx:key="*this">
+          <view class="image-item">
+            <image src="{{item}}" mode="aspectFill" class="uploaded-img"></image>
+            <view class="delete-btn" catchtap="onDeleteImage" data-index="{{index}}">×</view>
+          </view>
+        </block>
+        <view class="upload-btn" bindtap="onChooseImage" wx:if="{{images.length < 6}}">
+          <image class="upload-icon-img" src="/assets/icons/upload.png" mode="aspectFit" />
+          <text class="upload-text">添加图片</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- ==================== 补充信息 - 动态渲染 ==================== -->
+    <block wx:if="{{extraAttributes.length > 0}}">
+      <!-- 检查是否有非 SKU 属性 -->
+      <view class="section-header">
+        <text class="section-title">补充信息</text>
+        <text class="section-tag">选填</text>
+      </view>
+
+      <block wx:for="{{extraAttributes}}" wx:key="attrKey">
+          <!-- picker 类型：枚举选择 -->
+          <picker
+            wx:if="{{item.inputType === 'picker'}}"
+            mode="selector"
+            bindchange="onDynamicPickerChange"
+            data-key="{{item.attrKey}}"
+            value="{{item.currentIndex}}"
+            range="{{item.options}}"
+          >
+            <view class="form-item">
+              <view class="item-label">
+                {{item.attrName}}
+                <text class="require" wx:if="{{item.isRequired}}">*</text>
+              </view>
+              <view class="picker-value {{dynamicFormData[item.attrKey] ? '' : 'placeholder'}}">
+                {{dynamicFormData[item.attrKey] || item.placeholder || '请选择'}}
+              </view>
+            </view>
+          </picker>
+
+          <!-- text/number 类型：文本或数字输入 -->
+          <view class="form-item" wx:if="{{item.inputType === 'text' || item.inputType === 'number'}}" bindtap="onFieldFocusTap" data-focus="{{item.attrKey}}">
+            <view class="item-label">
+              {{item.attrName}}
+              <text class="require" wx:if="{{item.isRequired}}">*</text>
+            </view>
+            <view class="price-input-wrapper">
+              <input
+                class="price-input"
+                type="{{item.inputType}}"
+                placeholder="{{item.placeholder || '请输入'}}"
+                placeholder-class="placeholder"
+                value="{{dynamicFormData[item.attrKey]}}"
+                bindinput="onDynamicInput"
+                data-key="{{item.attrKey}}"
+                focus="{{focusField === item.attrKey}}"
+                bindblur="onFieldBlur"
+              />
+              <text class="unit-text" wx:if="{{item.unit}}">{{item.unit}}</text>
+            </view>
+          </view>
+      </block>
+    </block>
+
+    <view class="batch-section" wx:if="{{!isEditMode}}">
+      <view class="section-header">
+        <text class="section-title">批量规格</text>
+        <text class="section-tag">{{batchItems.length}}项</text>
+      </view>
+      <view class="batch-action-row">
+        <view class="batch-add-btn" bindtap="onAddBatchItem">加入批量清单</view>
+        <view class="batch-submit-btn" bindtap="onSubmitBatch" wx:if="{{batchItems.length > 0}}">批量提交</view>
+      </view>
+      <view class="batch-list" wx:if="{{batchItems.length > 0}}">
+        <view class="batch-item" wx:for="{{batchItems}}" wx:key="localId">
+          <view class="batch-item-main">
+            <text class="batch-item-title">{{item.specText || '默认规格'}}</text>
+            <text class="batch-item-meta">¥{{item.price}} · {{item.conditionDesc}} · {{item.images.length}}张图</text>
+          </view>
+          <view class="batch-remove" bindtap="onRemoveBatchItem" data-id="{{item.localId}}">移除</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="submit-btn" bindtap="onSubmit">{{isEditMode ? '保存修改' : '确认发布'}}</view>
+    </block>
+
+    <block wx:if="{{activePublishTab === 'spu' && !isEditMode}}">
+      <view class="new-spu-glass-panel">
+        <view class="new-spu-copy">
+          <text class="new-spu-title">{{isSpuAuditEditMode ? '编辑被驳回新机型' : '提交官方新机型'}}</text>
+          <text class="new-spu-subtitle">{{isSpuAuditEditMode ? '修改官方价或标准图片后，再次提交平台审核。' : '审核通过后，所有商家都可以在发布新货源时选择这个品牌和型号。'}}</text>
+        </view>
+
+        <view class="new-spu-audit-card {{createSpuAuditResult.statusType || 'pending'}}" wx:if="{{createSpuAuditResult}}">
+          <text class="audit-name">{{createSpuAuditResult.name}}</text>
+          <text class="audit-status">{{createSpuAuditResult.statusText}}</text>
+          <view class="audit-action" wx:if="{{createSpuAuditResult.statusType === 'rejected'}}" bindtap="goToMySpuAudit">
+            <text>前往处理</text>
+            <text class="arrow">></text>
+          </view>
+        </view>
+
+        <picker mode="selector" bindchange="onCreateSpuCategoryChange" value="{{newSpuCategoryIndex}}" range="{{categoryList}}" range-key="name" disabled="{{isSpuAuditEditMode}}">
+          <view class="form-item glass-field">
+            <view class="item-label">商品类目 <text class="require">*</text></view>
+            <view class="picker-value {{newSpuForm.categoryText ? '' : 'placeholder'}}">
+              {{newSpuForm.categoryText || '请选择商品类目'}}
+            </view>
+          </view>
+        </picker>
+
+        <view class="form-item glass-field" bindtap="onFieldFocusTap" data-focus="newSpuBrand">
+          <view class="item-label">品牌 <text class="require">*</text></view>
+          <input class="plain-input" placeholder="例如 Apple、华为、小米" placeholder-class="placeholder" data-field="brand" value="{{newSpuForm.brand}}" bindinput="onNewSpuInput" focus="{{focusField === 'newSpuBrand'}}" bindblur="onFieldBlur" disabled="{{isSpuAuditEditMode}}" />
+        </view>
+
+        <view class="form-item glass-field" bindtap="onFieldFocusTap" data-focus="newSpuModel">
+          <view class="item-label">型号 <text class="require">*</text></view>
+          <input class="plain-input" placeholder="例如 iPhone 17 Pro Max" placeholder-class="placeholder" data-field="model" value="{{newSpuForm.model}}" bindinput="onNewSpuInput" focus="{{focusField === 'newSpuModel'}}" bindblur="onFieldBlur" disabled="{{isSpuAuditEditMode}}" />
+        </view>
+
+        <view class="form-item glass-field" bindtap="onFieldFocusTap" data-focus="newSpuOfficialPrice">
+          <view class="item-label">官方指导价 <text class="require">*</text></view>
+          <view class="price-input-wrapper">
+            <text class="price-symbol">¥</text>
+            <input class="price-input" type="digit" placeholder="新机官网发布价" placeholder-class="placeholder" data-field="officialPrice" value="{{newSpuForm.officialPrice}}" bindinput="onNewSpuInput" focus="{{focusField === 'newSpuOfficialPrice'}}" bindblur="onFieldBlur" />
+          </view>
+        </view>
+
+        <view class="new-spu-image-stage" bindtap="onChooseOfficialImage" wx:if="{{newSpuOfficialImages.length === 0}}">
+          <image class="image-stage-icon" src="/assets/icons/upload.png" mode="aspectFit" />
+          <text class="image-stage-title">上传官方图片</text>
+          <text class="image-stage-subtitle">建议使用官网正面图、标准渲染图或官方素材</text>
+        </view>
+
+        <view class="official-image-grid glass-images" wx:if="{{newSpuOfficialImages.length > 0}}">
+          <block wx:for="{{newSpuOfficialImages}}" wx:key="*this">
+            <view class="official-image-item">
+              <image src="{{item}}" mode="aspectFill" class="official-img"></image>
+              <view class="delete-btn" catchtap="onDeleteOfficialImage" data-index="{{index}}">×</view>
+            </view>
+          </block>
+          <view class="official-upload-btn" bindtap="onChooseOfficialImage" wx:if="{{newSpuOfficialImages.length < 6}}">
+            <text>继续上传</text>
+          </view>
+        </view>
+
+        <view class="new-spu-actions">
+          <view class="new-spu-reset" bindtap="resetNewSpuForm">{{isSpuAuditEditMode ? '取消编辑' : '清空'}}</view>
+          <view class="new-spu-submit" bindtap="onCreateSpuSubmit">提交审核</view>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <view class="modal-mask" wx:if="{{showSuccessModal}}">
+    <view class="modal-content">
+      <view class="modal-icon">⏳</view>
+      <view class="modal-title">提交成功</view>
+      <view class="modal-desc">该货源已进入待审核状态，平台将在24小时内完成内容合规性校验。</view>
+      <view class="modal-buttons">
+        <view class="modal-btn btn-secondary" bindtap="onModalReturn">返回货源</view>
+        <view class="modal-btn btn-primary" bindtap="onModalContinue">继续发布</view>
+      </view>
+    </view>
+  </view>
+</view>

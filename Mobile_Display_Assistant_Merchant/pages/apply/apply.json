@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "商家入驻申请",
+  "usingComponents": {
+    "icon": "/components/icon/icon"
+  }
+}

@@ -1,0 +1,36 @@
+<view class="page">
+  <view class="nav-bar" style="height: {{navBarHeight}}px; padding-top: {{navPaddingTop}}px;">
+    <view class="nav-back" bindtap="goBack"><text class="nav-back-icon">‹</text></view>
+    <text class="nav-title">隐私政策</text>
+    <view class="nav-placeholder"></view>
+  </view>
+
+  <scroll-view class="scrollarea" scroll-y enhanced show-scrollbar="{{false}}">
+    <view class="content">
+      <view class="doc-head">
+        <text class="doc-title">机览无余商家端隐私政策</text>
+        <text class="doc-meta">更新日期：{{updatedAt}}</text>
+        <text class="doc-meta">生效日期：{{effectiveAt}}</text>
+      </view>
+
+      <text class="intro">我们重视商家账号和经营信息保护。本政策说明商家端如何收集、使用、存储、共享和保护您的信息。</text>
+
+      <block wx:for="{{sections}}" wx:key="title">
+        <view class="section">
+          <text class="section-title">{{item.title}}</text>
+          <block wx:for="{{item.paragraphs}}" wx:for-item="paragraph" wx:key="*this">
+            <text class="paragraph">{{paragraph}}</text>
+          </block>
+          <block wx:for="{{item.items}}" wx:for-item="listItem" wx:key="*this">
+            <view class="list-item">
+              <text class="list-dot">{{index + 1}}</text>
+              <text class="list-text">{{listItem}}</text>
+            </view>
+          </block>
+        </view>
+      </block>
+
+      <view class="footer-space"></view>
+    </view>
+  </scroll-view>
+</view>

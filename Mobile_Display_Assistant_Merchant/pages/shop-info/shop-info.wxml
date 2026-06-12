@@ -1,0 +1,89 @@
+<view class="shop-info-page">
+  <!-- 审核状态提示 -->
+  <view class="audit-tip" wx:if="{{hasPendingUpdate}}">
+    <view class="audit-icon pending">⏳</view>
+    <view class="audit-content">
+      <text class="audit-title">店铺信息审核中</text>
+      <text class="audit-desc">您提交的店铺信息修改正在审核，请耐心等待</text>
+    </view>
+  </view>
+
+  <view class="audit-tip rejected" wx:if="{{latestAuditStatus === 3 && !hasPendingUpdate}}">
+    <view class="audit-icon rejected">✕</view>
+    <view class="audit-content">
+      <text class="audit-title">店铺信息审核未通过</text>
+      <text class="audit-desc">原因：{{latestRejectReason || '未说明'}}</text>
+    </view>
+  </view>
+
+  <view class="form-group">
+
+    <view class="form-item avatar-item {{hasPendingUpdate ? 'disabled' : ''}}" bindtap="onChooseLogo">
+      <text class="item-label">店铺Logo</text>
+      <view class="item-right">
+        <image class="shop-logo" src="{{formData.logo || '/assets/default-shop.png'}}" mode="aspectFill"></image>
+        <text class="arrow" wx:if="{{!hasPendingUpdate}}">></text>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <text class="item-label">店铺名称</text>
+      <input class="item-input" value="{{formData.shopName}}" bindinput="onInput" data-field="shopName" placeholder="请输入店铺名称" text-align="right" disabled="{{hasPendingUpdate}}" />
+    </view>
+
+    <view class="form-item">
+      <text class="item-label">联系人</text>
+      <input class="item-input" value="{{formData.contactName}}" bindinput="onInput" data-field="contactName" placeholder="请输入真实姓名" text-align="right" disabled="{{hasPendingUpdate}}" />
+    </view>
+
+    <view class="form-item">
+      <text class="item-label">联系电话</text>
+      <input class="item-input" type="number" value="{{formData.phone}}" bindinput="onInput" data-field="phone" placeholder="买家可见电话" text-align="right" disabled="{{hasPendingUpdate}}" />
+    </view>
+
+    <view class="form-item align-top license-item {{hasPendingUpdate ? 'disabled' : ''}}">
+      <text class="item-label">营业执照</text>
+      <view class="license-upload">
+        <block wx:if="{{formData.licenseImage}}">
+          <view class="license-preview">
+            <image class="license-image" src="{{formData.licenseImage}}" mode="aspectFill" bindtap="onPreviewLicense" />
+            <view class="license-remove" bindtap="onRemoveLicense" wx:if="{{!hasPendingUpdate}}">
+              <text class="remove-icon">×</text>
+            </view>
+          </view>
+        </block>
+        <block wx:else>
+          <view class="license-add" bindtap="onChooseLicense">
+            <text class="add-icon">+</text>
+            <text class="add-text">上传营业执照</text>
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <view class="form-item align-top">
+      <text class="item-label">商家简介</text>
+      <textarea class="item-textarea" value="{{formData.description}}" bindinput="onInput" data-field="description" placeholder="介绍你的店铺和经营范围" disable-default-padding="true" disabled="{{hasPendingUpdate}}"></textarea>
+    </view>
+
+    <view class="form-item time-item">
+      <text class="item-label">营业时间</text>
+      <picker class="time-picker" mode="time" value="{{formData.openTime || '09:00'}}" bindchange="onOpenTimeChange" disabled="{{hasPendingUpdate}}">
+        <text class="picker-text">{{formData.openTime}}</text>
+      </picker>
+      <text class="time-divider">至</text>
+      <picker class="time-picker" mode="time" value="{{formData.closeTime || '18:00'}}" bindchange="onCloseTimeChange" disabled="{{hasPendingUpdate}}">
+        <text class="picker-text">{{formData.closeTime}}</text>
+      </picker>
+    </view>
+
+    <view class="form-item no-border align-top">
+      <text class="item-label">详细地址</text>
+      <textarea class="item-textarea" value="{{formData.address}}" bindinput="onInput" data-field="address" placeholder="如：太和电子城3楼A区88号" disable-default-padding="true" disabled="{{hasPendingUpdate}}"></textarea>
+    </view>
+  </view>
+
+  <view class="save-btn {{hasPendingUpdate ? 'disabled' : ''}}" bindtap="onSave">
+    {{hasPendingUpdate ? '审核中...' : '提交审核'}}
+  </view>
+</view>

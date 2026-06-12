@@ -1,0 +1,108 @@
+<!--pages/spu-detail/spu-detail.wxml-->
+<view class="page">
+  <!-- 返回按钮 -->
+  <view class="nav-bar" style="padding-top: {{navButtonTop}}px;">
+    <view class="back-btn" bindtap="goBack">
+      <view class="back-icon"></view>
+    </view>
+  </view>
+
+  <!-- 加载中 -->
+  <view wx:if="{{loading}}" class="loading-state">
+    <view class="loading-dots">
+      <view class="dot"></view>
+      <view class="dot"></view>
+      <view class="dot"></view>
+    </view>
+  </view>
+
+  <view wx:elif="{{unavailable}}" class="detail-unavailable">
+    <image class="empty-illustration" src="/assets/placeholders/empty-products.png" mode="aspectFit" />
+    <text class="empty-text">该机型暂无上架货源</text>
+  </view>
+
+  <block wx:else>
+    <!-- SPU 头部信息 -->
+    <view class="spu-header">
+      <image
+        class="spu-main-image"
+        src="{{spu.imageUrl || '/assets/default-phone.png'}}"
+        mode="aspectFill"
+        bindtap="previewImage"
+        data-src="{{spu.imageUrl}}"
+        data-urls="[{{spu.imageUrl}}]"
+      />
+      <view class="spu-meta">
+        <text class="spu-name">{{spu.name}}</text>
+        <view class="spu-tags">
+          <text class="spu-category-tag" wx:if="{{spu.categoryName}}">{{spu.categoryName}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 按商家分组的报价列表 -->
+    <view class="offers-section">
+      <view class="offers-header">
+        <text class="offers-title">按商家看报价</text>
+        <text class="offers-count">{{merchantGroups.length}}家商家 · {{offers.length}}个规格</text>
+      </view>
+
+      <view class="merchant-group-card" wx:for="{{merchantGroups}}" wx:key="sellerId" wx:for-item="group">
+        <view class="merchant-group-head">
+          <view class="merchant-profile" catchtap="goMerchantShop" data-seller-id="{{group.sellerId}}" data-name="{{group.merchantName}}" data-avatar="{{group.merchantAvatar}}">
+            <view class="merchant-avatar large">
+              <image class="merchant-avatar-img" src="{{group.merchantAvatar || '/assets/default-avatar.png'}}" mode="aspectFill" />
+            </view>
+            <view class="merchant-profile-info">
+              <text class="merchant-name strong">{{group.merchantName || '未知商家'}}</text>
+              <text class="merchant-summary">¥{{group.startingPrice}}起 · {{group.offerCount}}个规格</text>
+            </view>
+            <text class="shop-link">进店</text>
+          </view>
+        </view>
+
+        <view class="offer-card compact" wx:for="{{group.visibleOffers}}" wx:key="id" wx:for-item="offer">
+          <view class="offer-card-inner" bindtap="goOfferDetail" data-id="{{offer.id}}">
+            <image
+              class="offer-image"
+              src="{{offer.image}}"
+              mode="aspectFill"
+              catchtap="previewImage"
+              data-src="{{offer.image}}"
+              data-urls="{{offer.images}}"
+            />
+            <view class="offer-info">
+              <view class="offer-top">
+                <text class="offer-price">¥{{offer.price}}</text>
+                <text class="offer-condition" wx:if="{{offer.conditionText}}">{{offer.conditionText}}</text>
+              </view>
+              <view class="offer-specs" wx:if="{{offer.specs.length > 0}}">
+                <text class="spec-tag" wx:for="{{offer.specs}}" wx:for-item="spec" wx:key="*this">{{spec}}</text>
+              </view>
+              <view class="offer-attrs" wx:if="{{offer.dynamicAttrs.length > 0}}">
+                <text class="attr-tag" wx:for="{{offer.dynamicAttrs}}" wx:for-item="attr" wx:key="*this">{{attr}}</text>
+              </view>
+              <text class="offer-time inline" wx:if="{{offer.publishTime}}">{{offer.publishTime}}</text>
+            </view>
+          </view>
+        </view>
+
+        <view
+          class="group-toggle"
+          wx:if="{{group.offers.length > 3}}"
+          bindtap="toggleMerchantGroup"
+          data-seller-id="{{group.sellerId}}"
+        >
+          <text wx:if="{{group.expanded}}">收起规格</text>
+          <text wx:else>查看全部 {{group.offers.length}} 个规格</text>
+        </view>
+      </view>
+
+      <!-- 无报价 -->
+      <view wx:if="{{merchantGroups.length === 0}}" class="empty-offers">
+        <image class="empty-illustration" src="/assets/placeholders/empty-products.png" mode="aspectFit" />
+        <text class="empty-text">暂无商家报价</text>
+      </view>
+    </view>
+  </block>
+</view>

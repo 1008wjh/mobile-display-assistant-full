@@ -1,0 +1,48 @@
+<view class="login-page">
+  <view class="login-bg" aria-hidden="true">
+    <view class="bg-wash"></view>
+    <view class="geo-panel geo-panel-a"></view>
+    <view class="geo-panel geo-panel-b"></view>
+    <view class="mesh-line mesh-line-a"></view>
+    <view class="mesh-line mesh-line-b"></view>
+    <view class="spark spark-a"></view>
+    <view class="spark spark-b"></view>
+  </view>
+
+  <view class="brand-stage">
+    <view class="brand-mark">
+      <view class="mark-ring"></view>
+      <view class="mark-card">
+        <image class="brand-logo" src="/assets/brand/login-logo-user.png" mode="aspectFit" />
+      </view>
+    </view>
+
+    <text class="brand-title">机览无余</text>
+    <text class="brand-subtitle">太和二手服务</text>
+  </view>
+
+  <button
+    class="wechat-login-btn {{loading ? 'disabled' : ''}}"
+    disabled="{{loading}}"
+    hover-class="wechat-login-hover"
+    bindtap="handleWechatLogin"
+    aria-label="微信登录"
+  >
+    <view class="wechat-mark">
+      <view class="wechat-bubble"></view>
+    </view>
+    <text>{{loading ? '登录中...' : '微信登录'}}</text>
+  </button>
+
+  <view class="agreement-section">
+    <view class="radio {{agreed ? 'checked' : ''}}" bindtap="toggleAgreed">
+      <text wx:if="{{agreed}}">✓</text>
+    </view>
+    <view class="agreement-copy">
+      <text class="agreement-text">已阅读并同意</text>
+      <text class="agreement-link" bindtap="goService">《用户服务协议》</text>
+      <text class="agreement-text">和</text>
+      <text class="agreement-link" bindtap="goPrivacy">《隐私政策》</text>
+    </view>
+  </view>
+</view>

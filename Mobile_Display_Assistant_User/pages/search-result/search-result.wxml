@@ -1,0 +1,86 @@
+<!--pages/search-result/search-result.wxml-->
+<view class="page">
+  <view style="height: {{navBarHeight}}px;"></view>
+
+  <view class="search-bar">
+    <view class="search-input-wrap">
+      <image class="search-icon-img" src="/assets/icons/search.png" mode="aspectFit" />
+      <input
+        class="search-input"
+        placeholder="搜索手机型号、配置、成色"
+        placeholder-class="search-placeholder"
+        value="{{keyword}}"
+        bindinput="onSearchInput"
+        bindconfirm="onSearchConfirm"
+        confirm-type="search"
+      />
+      <text wx:if="{{keyword}}" class="search-clear" bindtap="onSearchClear">✕</text>
+    </view>
+    <text class="cancel-btn" bindtap="goBack">返回</text>
+  </view>
+
+  <view class="result-summary" wx:if="{{keyword}}">
+    <text class="result-title-text">“{{keyword}}”相关机型</text>
+  </view>
+
+  <view class="sort-bar">
+    <view
+      class="sort-item {{sortKey == item.key ? 'active' : ''}}"
+      wx:for="{{sortTabs}}"
+      wx:key="key"
+      data-key="{{item.key}}"
+      bindtap="onSortTap"
+    >
+      <text>{{item.label}}</text>
+      <text wx:if="{{item.key == 'price'}}" class="sort-arrow">{{sortKey == 'price' && sortOrder == 'desc' ? '↓' : '↑'}}</text>
+    </view>
+  </view>
+
+  <scroll-view
+    class="scrollarea"
+    scroll-y
+    enhanced
+    show-scrollbar="{{false}}"
+    bindscrolltolower="onReachBottom"
+  >
+    <view class="goods-list" wx:if="{{goodsList.length > 0}}">
+      <view
+        class="goods-card"
+        wx:for="{{goodsList}}"
+        wx:for-item="goods"
+        wx:key="id"
+        bindtap="goListingDetail"
+        data-id="{{goods.id}}"
+        data-spu-id="{{goods.spuId}}"
+      >
+        <image class="goods-image" src="{{goods.imageUrl || '/assets/default-phone.png'}}" mode="aspectFill" />
+        <view class="goods-info">
+          <text class="goods-name">{{goods.name}}</text>
+          <view class="tag-row" wx:if="{{goods.tags && goods.tags.length}}">
+            <text class="tag" wx:for="{{goods.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
+          </view>
+          <view class="goods-meta">
+            <text wx:if="{{goods.offerCount}}" class="meta-text">{{goods.offerCount}}个报价</text>
+            <text wx:if="{{goods.sellerCount}}" class="meta-text">{{goods.sellerCount}}家商家</text>
+            <text class="meta-text">浏览 {{goods.views || 0}}</text>
+            <text class="meta-text">收藏 {{goods.collections || 0}}</text>
+          </view>
+          <view class="goods-bottom">
+            <text class="goods-price" wx:if="{{goods.price}}">¥{{goods.price}} 起</text>
+            <text class="goods-price no-price" wx:else>暂无报价</text>
+            <text class="stock-text">总库存 {{goods.stock || 0}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{!loading && goodsList.length === 0 && keyword}}" class="empty-state">
+      <image class="empty-illustration" src="/assets/placeholders/empty-search.png" mode="aspectFit" />
+      <text class="empty-text">未找到相关机型</text>
+      <text class="empty-hint">换个关键词试试</text>
+    </view>
+
+    <view wx:if="{{loading}}" class="loading-tip">加载中...</view>
+    <view wx:if="{{!hasMore && goodsList.length > 0}}" class="loading-tip">— 没有更多了 —</view>
+  </scroll-view>
+</view>

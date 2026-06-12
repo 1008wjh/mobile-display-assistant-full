@@ -1,0 +1,8 @@
+const API_HOST = 'http://39.106.102.144'
+
+module.exports = {
+  API_HOST,
+  MERCHANT_BASE_URL: `${API_HOST}:8002/v1`,
+  USER_BASE_URL: `${API_HOST}:8001/v1`,
+  USER_API_ORIGIN: `${API_HOST}:8001`
+}

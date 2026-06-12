@@ -1,0 +1,250 @@
+page {
+  height: 100vh;
+  background: linear-gradient(180deg, #f7fbff 0%, #edf5ff 100%);
+  display: flex;
+  flex-direction: column;
+}
+
+.audit-page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.search-bar {
+  padding: 22rpx 32rpx 16rpx;
+  background: rgba(247, 251, 255, 0.9);
+  backdrop-filter: blur(22px);
+}
+
+.search-box {
+  height: 76rpx;
+  border-radius: 38rpx;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1rpx solid rgba(47, 109, 246, 0.1);
+  box-shadow: 0 14rpx 36rpx rgba(31, 78, 154, 0.1);
+  display: flex;
+  align-items: center;
+  padding: 0 24rpx;
+}
+
+.search-icon-img {
+  width: 38rpx;
+  height: 38rpx;
+  margin-right: 12rpx;
+  flex-shrink: 0;
+}
+
+.search-input {
+  flex: 1;
+  height: 76rpx;
+  font-size: 26rpx;
+  color: #333;
+}
+
+.search-placeholder {
+  font-size: 26rpx;
+  color: #8e8e93;
+}
+
+.search-clear {
+  font-size: 34rpx;
+  color: #c0c0c0;
+  padding: 0 8rpx;
+  margin-left: 8rpx;
+  flex-shrink: 0;
+}
+
+.tabs {
+  display: flex;
+  height: 86rpx;
+  margin: 0 32rpx 8rpx;
+  padding: 8rpx;
+  border-radius: 34rpx;
+  background: rgba(255, 255, 255, 0.84);
+  border: 1rpx solid rgba(47, 109, 246, 0.08);
+  box-shadow: 0 12rpx 32rpx rgba(31, 78, 154, 0.08);
+  box-sizing: border-box;
+}
+
+.tab-item {
+  flex: 1;
+  height: 68rpx;
+  line-height: 68rpx;
+  border-radius: 26rpx;
+  text-align: center;
+  font-size: 26rpx;
+  color: #666;
+}
+
+.tab-item.active {
+  background: #eaf2ff;
+  color: #2f6df6;
+  font-weight: 600;
+}
+
+.list-container {
+  flex: 1;
+  padding: 24rpx 32rpx;
+  box-sizing: border-box;
+}
+
+.spu-card {
+  position: relative;
+  padding: 24rpx;
+  margin-bottom: 24rpx;
+  border-radius: 28rpx;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1rpx solid rgba(47, 109, 246, 0.08);
+  box-shadow: 0 18rpx 46rpx rgba(31, 78, 154, 0.1);
+}
+
+.spu-card:active {
+  opacity: 0.86;
+  transform: scale(0.988);
+}
+
+.spu-body {
+  display: flex;
+  margin-bottom: 24rpx;
+}
+
+.spu-img {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 22rpx;
+  background: linear-gradient(145deg, #eef5ff, #ffffff);
+  margin-right: 24rpx;
+  flex-shrink: 0;
+}
+
+.spu-info {
+  flex: 1;
+  min-width: 0;
+  padding-right: 116rpx;
+}
+
+.spu-title {
+  font-size: 30rpx;
+  color: #111111;
+  font-weight: 600;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.spu-config,
+.spu-time {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: #8e8e93;
+}
+
+.spu-price {
+  margin-top: 10rpx;
+  font-size: 36rpx;
+  color: #e1251b;
+  font-weight: bold;
+}
+
+.price-symbol {
+  font-size: 24rpx;
+  margin-right: 4rpx;
+}
+
+.reject-preview {
+  margin-top: 10rpx;
+  padding: 10rpx 14rpx;
+  border-radius: 14rpx;
+  background: #fff1f0;
+  color: #ff4d4f;
+  font-size: 23rpx;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.status-tag {
+  position: absolute;
+  top: 24rpx;
+  right: 24rpx;
+  min-height: 54rpx;
+  line-height: 34rpx;
+  padding: 8rpx 16rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+  box-sizing: border-box;
+}
+
+.status-0 {
+  color: #faad14;
+  background: #fffbe6;
+}
+
+.status-1 {
+  color: #52c41a;
+  background: #f6ffed;
+}
+
+.status-2 {
+  color: #ff4d4f;
+  background: #fff1f0;
+}
+
+.spu-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 14rpx;
+  border-top: 1rpx solid #f2f2f7;
+  padding-top: 24rpx;
+}
+
+.btn {
+  min-height: 54rpx;
+  line-height: 34rpx;
+  padding: 10rpx 28rpx;
+  border-radius: 999rpx;
+  font-size: 24rpx;
+  font-weight: 500;
+  box-sizing: border-box;
+}
+
+.btn:active {
+  opacity: 0.84;
+  transform: scale(0.985);
+}
+
+.default-btn {
+  color: #666666;
+  border: 1rpx solid #d9d9d9;
+}
+
+.primary-btn {
+  color: #2f6df6;
+  border: 1rpx solid #2f6df6;
+  background: #eaf2ff;
+}
+
+.empty-state {
+  text-align: center;
+  padding-top: 200rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.empty-illustration {
+  width: 320rpx;
+  height: 210rpx;
+  margin-bottom: 24rpx;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #999999;
+}

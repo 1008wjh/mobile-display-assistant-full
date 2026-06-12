@@ -1,0 +1,59 @@
+<view class="apply-page">
+  <view class="apply-header">
+    <text class="apply-title">商家入驻申请</text>
+    <text class="apply-desc">填写基础信息提交太和市场审核</text>
+  </view>
+
+  <view class="form-section">
+    <view class="form-group">
+      <text class="form-label">
+        <icon name="store" size="24rpx" color="#666666" />
+        店铺名称 *
+      </text>
+      <input class="form-input" placeholder="如：太和通讯旗舰店" data-field="shopName" bindinput="onInput" value="{{form.shopName}}" />
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">
+        <icon name="phone" size="24rpx" color="#666666" />
+        联系电话 *
+      </text>
+      <input class="form-input" placeholder="请输入手机号" type="number" maxlength="11" data-field="contactPhone" bindinput="onInput" value="{{form.contactPhone}}" />
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">
+        <icon name="image" size="24rpx" color="#666666" />
+        营业执照
+      </text>
+      <view class="license-upload">
+        <block wx:if="{{form.licenseImage}}">
+          <view class="license-preview">
+            <image class="license-image" src="{{form.licenseImage}}" mode="aspectFill" bindtap="onPreviewLicense" />
+            <view class="license-remove" bindtap="onRemoveLicense">
+              <text class="remove-icon">×</text>
+            </view>
+          </view>
+        </block>
+        <block wx:else>
+          <view class="license-add" bindtap="onChooseLicense">
+            <text class="add-icon">+</text>
+            <text class="add-text">上传营业执照</text>
+          </view>
+        </block>
+      </view>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">
+        <icon name="info" size="24rpx" color="#666666" />
+        商家简介
+      </text>
+      <textarea class="form-textarea" placeholder="介绍你的店铺和经营范围" data-field="description" bindinput="onInput" value="{{form.description}}" />
+    </view>
+  </view>
+
+  <view class="btn-primary submit-btn" bindtap="handleSubmit">
+    {{submitting ? '提交中...' : '提交申请'}}
+  </view>
+</view>

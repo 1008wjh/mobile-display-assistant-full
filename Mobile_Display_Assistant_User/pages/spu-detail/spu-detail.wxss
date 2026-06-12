@@ -1,0 +1,458 @@
+/* pages/spu-detail/spu-detail.wxss */
+page {
+  background: #F0F4FA;
+  min-height: 100vh;
+}
+
+.page {
+  min-height: 100vh;
+  background: #F0F4FA;
+  padding-bottom: 40rpx;
+}
+
+/* 导航栏 */
+.nav-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: transparent;
+}
+
+.back-btn {
+  width: 64rpx;
+  height: 64rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 12rpx 24rpx;
+  background: transparent;
+}
+
+.back-icon {
+  color: #1d4ed8;
+  font-size: 0;
+  width: 40rpx;
+  height: 40rpx;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.back-icon::before {
+  content: '';
+  position: absolute;
+  left: 8rpx;
+  top: 4rpx;
+  width: 24rpx;
+  height: 24rpx;
+  border-left: 5rpx solid #1d4ed8;
+  border-bottom: 5rpx solid #1d4ed8;
+  border-radius: 3rpx;
+  transform: rotate(45deg);
+}
+
+/* 加载状态 */
+.loading-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 60vh;
+}
+
+.loading-dots {
+  display: flex;
+  gap: 16rpx;
+}
+
+.dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  background: #3b82f6;
+  animation: bounce 1.4s infinite ease-in-out both;
+}
+
+.dot:nth-child(1) { animation-delay: -0.32s; }
+.dot:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes bounce {
+  0%, 80%, 100% { transform: scale(0); }
+  40% { transform: scale(1); }
+}
+
+/* SPU 头部 */
+.spu-header {
+  background: #fff;
+  padding-bottom: 24rpx;
+}
+
+.spu-main-image {
+  width: 100%;
+  height: 520rpx;
+  background: #f8f8f8;
+}
+
+.spu-meta {
+  padding: 24rpx 32rpx 0;
+}
+
+.spu-name {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.4;
+}
+
+.spu-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-top: 16rpx;
+}
+
+.spu-category-tag {
+  font-size: 24rpx;
+  color: #1d4ed8;
+  background: #eff6ff;
+  padding: 6rpx 16rpx;
+  border-radius: 8rpx;
+}
+
+/* 报价列表 */
+.offers-section {
+  margin-top: 24rpx;
+  padding: 0 24rpx;
+}
+
+.offers-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.offers-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.offers-count {
+  font-size: 24rpx;
+  color: #94a3b8;
+}
+
+/* 报价卡片 */
+.offer-card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+  display: flex;
+  gap: 20rpx;
+  align-items: flex-start;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+}
+
+.merchant-group-card {
+  background: rgba(255, 255, 255, 0.96);
+  border: 1rpx solid rgba(47, 109, 246, 0.08);
+  border-radius: 28rpx;
+  box-shadow: 0 18rpx 46rpx rgba(31, 78, 154, 0.1);
+  margin-bottom: 18rpx;
+  overflow: hidden;
+}
+
+.merchant-group-head {
+  padding: 22rpx 24rpx;
+  border-bottom: 1rpx solid #eef4ff;
+}
+
+.merchant-profile {
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+  min-width: 0;
+}
+
+.merchant-avatar.large {
+  width: 76rpx;
+  height: 76rpx;
+  border-radius: 18rpx;
+}
+
+.merchant-profile-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+
+.merchant-name.strong {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.merchant-summary {
+  font-size: 23rpx;
+  color: #64748b;
+}
+
+.shop-link {
+  flex-shrink: 0;
+  font-size: 24rpx;
+  color: #1d4ed8;
+  background: #eaf2ff;
+  border-radius: 999rpx;
+  padding: 8rpx 18rpx;
+}
+
+.offer-card.compact {
+  margin: 0;
+  padding: 20rpx 24rpx;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  border-bottom: 1rpx solid #f1f5f9;
+}
+
+.offer-card.compact:last-of-type {
+  border-bottom: 0;
+}
+
+.offer-card-inner {
+  flex: 1;
+  display: flex;
+  gap: 20rpx;
+  min-width: 0;
+}
+
+.offer-image {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 12rpx;
+  background: #f8f8f8;
+  flex-shrink: 0;
+}
+
+.offer-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.offer-top {
+  display: flex;
+  align-items: baseline;
+  gap: 12rpx;
+}
+
+.offer-price {
+  font-size: 36rpx;
+  font-weight: 800;
+  color: #e11d48;
+}
+
+.offer-condition {
+  font-size: 22rpx;
+  color: #16a34a;
+  background: #f0fdf4;
+  padding: 4rpx 12rpx;
+  border-radius: 6rpx;
+}
+
+.offer-specs {
+  margin-top: 8rpx;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8rpx;
+}
+
+.spec-tag {
+  font-size: 22rpx;
+  color: #475569;
+  background: #f1f5f9;
+  padding: 4rpx 12rpx;
+  border-radius: 6rpx;
+}
+
+.offer-attrs {
+  margin-top: 8rpx;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8rpx;
+}
+
+.attr-tag {
+  font-size: 20rpx;
+  color: #64748b;
+  background: #fef3c7;
+  padding: 4rpx 10rpx;
+  border-radius: 4rpx;
+}
+
+.offer-merchant {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  margin-top: 12rpx;
+}
+
+.merchant-avatar {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  background: #eef5ff;
+}
+
+.merchant-avatar-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.merchant-name {
+  font-size: 24rpx;
+  color: #475569;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.offer-time {
+  font-size: 22rpx;
+  color: #94a3b8;
+  flex-shrink: 0;
+}
+
+.offer-time.inline {
+  display: block;
+  margin-top: 10rpx;
+}
+
+.group-toggle {
+  height: 76rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  color: #1d4ed8;
+  background: #f8fbff;
+  border-top: 1rpx solid #eef4ff;
+}
+
+
+
+.action-text {
+  font-size: 24rpx;
+  color: #fff;
+  font-weight: 500;
+}
+
+/* 空报价 */
+.empty-offers {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 120rpx 0;
+}
+
+.detail-unavailable {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 140rpx 40rpx 80rpx;
+  box-sizing: border-box;
+}
+
+.empty-icon {
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+}
+
+.empty-illustration {
+  width: 320rpx;
+  height: 210rpx;
+  margin-bottom: 20rpx;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #94a3b8;
+}
+
+/* iOS blue-white refresh */
+page,
+.page {
+  background: linear-gradient(180deg, #f7fbff 0%, #edf5ff 100%);
+}
+
+.back-btn {
+  background: transparent;
+  box-shadow: none;
+}
+
+.back-icon::before {
+  border-color: #1d4ed8;
+}
+
+.spu-header {
+  margin: 0 20rpx 22rpx;
+  border-radius: 0 0 36rpx 36rpx;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 20rpx 54rpx rgba(31, 78, 154, 0.12);
+}
+
+.spu-main-image {
+  background: radial-gradient(circle at 50% 42%, #ffffff 0%, #eef5ff 70%);
+}
+
+.spu-name {
+  color: #111827;
+}
+
+.spu-category-tag,
+.spec-tag {
+  border-radius: 999rpx;
+  color: #1d4ed8;
+  background: #eaf2ff;
+}
+
+.offer-card {
+  border-radius: 28rpx;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1rpx solid rgba(47, 109, 246, 0.08);
+  box-shadow: 0 18rpx 46rpx rgba(31, 78, 154, 0.1);
+}
+
+.offer-image {
+  border-radius: 22rpx;
+  background: linear-gradient(145deg, #eef5ff, #ffffff);
+}
+
+.offer-price {
+  color: #e1251b;
+}
+
+.offer-condition,
+.attr-tag {
+  border-radius: 999rpx;
+}
+
+.merchant-avatar {
+  background: #eef5ff;
+}

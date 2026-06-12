@@ -1,0 +1,25 @@
+/* ========================================
+ * iconfont 图标字体配置
+ * ========================================
+ * 当前已使用的图标（8个）：
+ *   store, clock, info, shield-check, phone, eye, heart, trending-up
+ *
+ *
+ * 如需新增图标，请到 https://www.iconfont.cn/ 项目中添加并下载
+ * ======================================== */
+
+.iconfont {
+  font-size: 40rpx;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-store::before { content: "店"; }
+.icon-trending-up::before { content: "↗"; }
+.icon-clock::before { content: "时"; }
+.icon-eye::before { content: "看"; }
+.icon-heart::before { content: "♡"; }
+.icon-shield-check::before { content: "盾"; }
+.icon-phone::before { content: "机"; }
+.icon-info::before { content: "i"; }

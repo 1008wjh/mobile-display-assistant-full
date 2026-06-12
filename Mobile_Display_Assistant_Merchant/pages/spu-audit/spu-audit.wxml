@@ -1,0 +1,55 @@
+<view class="audit-page">
+  <view class="search-bar">
+    <view class="search-box">
+      <image class="search-icon-img" src="/assets/icons/search.png" mode="aspectFit" />
+      <input class="search-input" placeholder="搜索品牌、型号、类目" placeholder-class="search-placeholder"
+             value="{{keyword}}" bindinput="onSearchInput" bindconfirm="onSearchConfirm" confirm-type="search" />
+      <text class="search-clear" wx:if="{{keyword}}" catchtap="clearSearch">×</text>
+    </view>
+  </view>
+
+  <view class="tabs">
+    <view class="tab-item {{currentStatus === '' ? 'active' : ''}}" bindtap="switchTab" data-status="">全部</view>
+    <view class="tab-item {{currentStatus === 0 ? 'active' : ''}}" bindtap="switchTab" data-status="{{0}}">待审核</view>
+    <view class="tab-item {{currentStatus === 1 ? 'active' : ''}}" bindtap="switchTab" data-status="{{1}}">已通过</view>
+    <view class="tab-item {{currentStatus === 2 ? 'active' : ''}}" bindtap="switchTab" data-status="{{2}}">已驳回</view>
+  </view>
+
+  <scroll-view class="list-container" scroll-y bindscrolltolower="onLoadMore">
+    <block wx:if="{{list.length > 0}}">
+      <view class="spu-card" wx:for="{{list}}" wx:key="id">
+        <view class="spu-body">
+          <image class="spu-img" src="{{item.coverImage || '/assets/default-phone.png'}}" mode="aspectFill"></image>
+          <view class="spu-info">
+            <view class="spu-title">{{item.brand}} {{item.model}}</view>
+            <view class="spu-config">类目：{{item.categoryName || '-'}}</view>
+            <view class="spu-price">
+              <text class="price-symbol">¥</text>{{item.officialPrice || '-'}}
+            </view>
+            <view class="reject-preview" wx:if="{{item.verificationStatus === 2 && item.rejectReason}}">
+              驳回原因：{{item.rejectReason}}
+            </view>
+            <view class="spu-time">提交时间：{{item.submittedAt || '-'}}</view>
+          </view>
+          <view class="status-tag status-{{item.verificationStatus}}">{{item.statusText}}</view>
+        </view>
+
+        <view class="spu-actions">
+          <block wx:if="{{item.verificationStatus === 2}}">
+            <view class="btn default-btn" catchtap="handleViewReason" data-reason="{{item.rejectReason}}">查看原因</view>
+            <view class="btn default-btn" catchtap="handleEdit" data-id="{{item.id}}">编辑</view>
+            <view class="btn primary-btn" catchtap="handleResubmit" data-id="{{item.id}}">重新提交</view>
+          </block>
+          <block wx:else>
+            <view class="btn default-btn" catchtap="handleViewDetail" data-id="{{item.id}}">查看详情</view>
+          </block>
+        </view>
+      </view>
+    </block>
+
+    <view class="empty-state" wx:else>
+      <image class="empty-illustration" src="/assets/placeholders/empty-products.png" mode="aspectFit" />
+      <text class="empty-text">{{emptyText}}</text>
+    </view>
+  </scroll-view>
+</view>

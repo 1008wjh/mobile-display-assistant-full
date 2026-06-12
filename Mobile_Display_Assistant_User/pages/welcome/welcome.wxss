@@ -1,0 +1,334 @@
+page {
+  --login-ink: #0f172a;
+  --login-text: #384152;
+  --login-muted: #7f8aa0;
+  --login-blue: #2f6df6;
+  --login-blue-deep: #2156cf;
+  --login-blue-soft: rgba(47, 109, 246, 0.12);
+  --login-card: rgba(255, 255, 255, 0.88);
+  --login-line: rgba(58, 114, 255, 0.14);
+  --login-green: #18b56f;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.86) 34%, rgba(241, 247, 255, 0.88) 62%, rgba(233, 241, 255, 1) 100%);
+}
+
+button {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  line-height: 1;
+}
+
+button::after {
+  border: none;
+}
+
+.login-page {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  box-sizing: border-box;
+  padding:
+    calc(144rpx + env(safe-area-inset-top))
+    48rpx
+    calc(156rpx + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background:
+    linear-gradient(180deg, rgba(250, 252, 255, 0.98) 0%, rgba(241, 247, 255, 0.98) 44%, rgba(234, 242, 255, 1) 100%);
+}
+
+.login-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.bg-wash {
+  position: absolute;
+  left: -12rpx;
+  right: -12rpx;
+  top: 0;
+  height: 420rpx;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(224, 237, 255, 0.6) 48%, rgba(198, 220, 255, 0.48) 100%);
+}
+
+.geo-panel {
+  position: absolute;
+  border: 1rpx solid rgba(122, 163, 255, 0.22);
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1rpx 0 rgba(255, 255, 255, 0.65),
+    0 12rpx 30rpx rgba(47, 109, 246, 0.06);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+.geo-panel-a {
+  top: 104rpx;
+  right: 46rpx;
+  width: 176rpx;
+  height: 176rpx;
+  border-radius: 34rpx;
+  transform: rotate(22deg);
+  opacity: 0.9;
+}
+
+.geo-panel-b {
+  top: 164rpx;
+  right: -34rpx;
+  width: 258rpx;
+  height: 258rpx;
+  border-radius: 58rpx;
+  transform: rotate(18deg);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, rgba(115, 167, 255, 0.11) 100%);
+}
+
+.mesh-line {
+  position: absolute;
+  background: linear-gradient(180deg, rgba(72, 124, 255, 0), rgba(72, 124, 255, 0.28), rgba(72, 124, 255, 0));
+  opacity: 0.55;
+}
+
+.mesh-line-a {
+  top: 136rpx;
+  right: 124rpx;
+  width: 140rpx;
+  height: 2rpx;
+  transform: rotate(34deg);
+}
+
+.mesh-line-b {
+  top: 198rpx;
+  right: 74rpx;
+  width: 118rpx;
+  height: 2rpx;
+  transform: rotate(-28deg);
+}
+
+.spark {
+  position: absolute;
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 0 0 8rpx rgba(255, 255, 255, 0.24);
+}
+
+.spark-a {
+  top: 132rpx;
+  right: 204rpx;
+}
+
+.spark-b {
+  top: 226rpx;
+  right: 114rpx;
+}
+
+.brand-stage {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.brand-mark {
+  position: relative;
+  width: 232rpx;
+  height: 232rpx;
+  margin-top: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mark-ring {
+  position: absolute;
+  inset: 22rpx;
+  border-radius: 50%;
+  border: 12rpx solid rgba(92, 146, 255, 0.22);
+  box-sizing: border-box;
+  box-shadow:
+    0 0 0 18rpx rgba(92, 146, 255, 0.06),
+    0 14rpx 32rpx rgba(47, 109, 246, 0.08);
+}
+
+.mark-card {
+  position: relative;
+  z-index: 1;
+  width: 154rpx;
+  height: 154rpx;
+  border-radius: 36rpx;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(236, 244, 255, 0.98) 100%);
+  box-shadow:
+    0 16rpx 34rpx rgba(47, 109, 246, 0.14),
+    inset 0 1rpx 0 rgba(255, 255, 255, 0.9);
+  overflow: hidden;
+}
+
+.brand-logo {
+  width: 154rpx;
+  height: 154rpx;
+  display: block;
+}
+
+.brand-title {
+  margin-top: 22rpx;
+  color: var(--login-ink);
+  font-size: 58rpx;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: 0;
+}
+
+.brand-subtitle {
+  margin-top: 10rpx;
+  color: var(--login-muted);
+  font-size: 28rpx;
+  line-height: 1.4;
+}
+
+.wechat-login-btn {
+  position: relative;
+  z-index: 1;
+  width: 360rpx;
+  height: 96rpx;
+  margin-top: 120rpx;
+  padding: 0 30rpx;
+  border-radius: 999rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16rpx;
+  color: #ffffff;
+  font-size: 31rpx;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+  background:
+    linear-gradient(90deg, #284fbe 0%, #4372de 45%, #5f92ff 100%);
+  box-shadow:
+    0 20rpx 46rpx rgba(47, 109, 246, 0.28),
+    inset 0 1rpx 0 rgba(255, 255, 255, 0.24);
+  overflow: hidden;
+}
+
+.wechat-login-btn:active,
+.wechat-login-hover {
+  opacity: 0.9;
+  transform: scale(0.985);
+}
+
+.wechat-login-btn.disabled {
+  opacity: 0.52;
+}
+
+.wechat-mark {
+  width: 36rpx;
+  height: 36rpx;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #36d986 0%, var(--login-green) 100%);
+  box-shadow:
+    inset 0 1rpx 0 rgba(255, 255, 255, 0.34),
+    0 6rpx 14rpx rgba(24, 181, 111, 0.22);
+  position: relative;
+}
+
+.wechat-bubble {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 24rpx;
+  height: 18rpx;
+  transform: translate(-50%, -48%);
+  border-radius: 7rpx;
+  background: #ffffff;
+}
+
+.wechat-bubble::before,
+.wechat-bubble::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.wechat-bubble::before {
+  width: 10rpx;
+  height: 10rpx;
+  left: 3rpx;
+  bottom: -5rpx;
+}
+
+.wechat-bubble::after {
+  width: 8rpx;
+  height: 8rpx;
+  right: 3rpx;
+  top: -4rpx;
+}
+
+.agreement-section {
+  position: fixed;
+  left: 58rpx;
+  right: 58rpx;
+  bottom: calc(42rpx + env(safe-area-inset-bottom));
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  box-sizing: border-box;
+}
+
+.radio {
+  width: 30rpx;
+  height: 30rpx;
+  margin: 4rpx 14rpx 0 0;
+  border-radius: 50%;
+  border: 2rpx solid rgba(153, 163, 182, 0.86);
+  color: #ffffff;
+  font-size: 18rpx;
+  line-height: 26rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.68);
+}
+
+.radio.checked {
+  border-color: var(--login-blue);
+  background: var(--login-blue);
+}
+
+.agreement-copy {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: 4rpx;
+}
+
+.agreement-text,
+.agreement-link {
+  font-size: 22rpx;
+  line-height: 1.55;
+}
+
+.agreement-text {
+  color: var(--login-muted);
+  margin-right: 4rpx;
+}
+
+.agreement-link {
+  color: var(--login-blue);
+  font-weight: 600;
+  margin-right: 4rpx;
+}

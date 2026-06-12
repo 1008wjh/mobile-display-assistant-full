@@ -1,0 +1,396 @@
+/* pages/profile/profile.wxss */
+page {
+  height: 100vh;
+  background: #f5f6fa;
+}
+
+.page {
+  min-height: 100vh;
+  background: #f5f6fa;
+}
+
+/* 头部蓝色背景 */
+.header-bg {
+  background: linear-gradient(135deg, #1677ff, #0050d0);
+  padding: 80rpx 40rpx 60rpx;
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+}
+
+/* 未登录 */
+.login-wrap {}
+
+.avatar-placeholder {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 60rpx;
+  background: rgba(255,255,255,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 60rpx;
+  flex-shrink: 0;
+}
+
+.login-hint {
+  font-size: 36rpx;
+  color: #fff;
+  font-weight: 600;
+}
+
+.wechat-login-card {
+  margin: -30rpx 24rpx 26rpx;
+  padding: 34rpx 32rpx;
+  background: #ffffff;
+  border-radius: 20rpx;
+  box-shadow: 0 12rpx 28rpx rgba(22, 119, 255, 0.1);
+}
+
+.wechat-title {
+  display: block;
+  font-size: 34rpx;
+  color: #111827;
+  font-weight: 700;
+}
+
+.wechat-desc {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 25rpx;
+  color: #7b8494;
+}
+
+.profile-auth-row {
+  margin-top: 28rpx;
+  padding: 20rpx 22rpx;
+  border-radius: 24rpx;
+  background: rgba(246, 249, 255, 0.86);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20rpx;
+}
+
+.profile-avatar-button {
+  margin: 0;
+  padding: 0;
+  width: 86rpx;
+  height: 86rpx;
+  border-radius: 26rpx;
+  overflow: hidden;
+  background: #edf4ff;
+  flex-shrink: 0;
+  box-shadow: 0 10rpx 22rpx rgba(47, 109, 246, 0.12);
+}
+
+.profile-avatar-button::after {
+  border: none;
+}
+
+.profile-avatar-preview {
+  width: 86rpx;
+  height: 86rpx;
+  border-radius: 26rpx;
+}
+
+.profile-auth-copy {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.profile-auth-title,
+.profile-nickname-label {
+  color: #111827;
+  font-size: 28rpx;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.profile-auth-desc {
+  margin-top: 6rpx;
+  color: #526174;
+  font-size: 24rpx;
+  line-height: 1.45;
+}
+
+.profile-nickname-shell {
+  margin-top: 18rpx;
+  min-height: 96rpx;
+  box-sizing: border-box;
+}
+
+.profile-nickname-label {
+  width: 136rpx;
+  flex-shrink: 0;
+}
+
+.profile-nickname-input {
+  min-width: 0;
+  width: 240rpx;
+  flex-shrink: 0;
+  height: 84rpx;
+  color: #111827;
+  font-size: 28rpx;
+  text-align: right;
+  background: transparent;
+}
+
+.profile-input-placeholder {
+  color: #8d98aa;
+}
+
+.wechat-login-btn {
+  margin-top: 26rpx;
+  padding: 0;
+  height: 88rpx;
+  border-radius: 16rpx;
+  background: #2f6df6;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30rpx;
+  font-weight: 700;
+  line-height: 88rpx;
+}
+
+.wechat-login-btn::after {
+  border: none;
+}
+
+.wechat-login-btn.disabled {
+  opacity: 0.56;
+}
+
+/* 已登录头部 */
+.profile-wrap {}
+
+.avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 60rpx;
+  border: 4rpx solid rgba(255,255,255,0.5);
+  flex-shrink: 0;
+}
+
+.user-meta {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.nickname {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #fff;
+}
+
+.phone {
+  font-size: 26rpx;
+  color: rgba(255,255,255,0.8);
+}
+
+.header-arrow {
+  font-size: 40rpx;
+  color: rgba(255,255,255,0.6);
+}
+
+/* 统计卡片 */
+.stats-card {
+  background: #fff;
+  border-radius: 20rpx;
+  margin: -30rpx 24rpx 0;
+  padding: 36rpx 0;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.06);
+}
+
+.stat-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.stat-num {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.stat-divider {
+  width: 2rpx;
+  height: 60rpx;
+  background: #f0f0f0;
+}
+
+/* 菜单区块 */
+.section-label {
+  font-size: 28rpx;
+  color: #999;
+  padding: 36rpx 24rpx 16rpx;
+}
+
+.menu-group {
+  background: #fff;
+  border-radius: 16rpx;
+  margin: 0 24rpx;
+  overflow: hidden;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  padding: 32rpx 28rpx;
+  gap: 20rpx;
+}
+
+.menu-item:active {
+  background: #f5f6fa;
+}
+
+.menu-icon {
+  font-size: 36rpx;
+  width: 48rpx;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.avatar-placeholder-img {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 60rpx;
+  flex-shrink: 0;
+}
+
+.menu-icon-img {
+  width: 56rpx;
+  height: 56rpx;
+  flex-shrink: 0;
+}
+
+.icon-red { color: #f5222d; }
+.icon-blue { color: #1677ff; }
+.icon-orange { color: #fa8c16; }
+.icon-purple { color: #722ed1; }
+.icon-green { color: #52c41a; }
+
+.menu-text {
+  flex: 1;
+  font-size: 30rpx;
+  color: #1a1a1a;
+}
+
+.menu-arrow {
+  font-size: 36rpx;
+  color: #ccc;
+}
+
+.menu-divider {
+  height: 1rpx;
+  background: #f5f6fa;
+  margin-left: 96rpx;
+}
+
+/* 退出登录 */
+.logout-btn {
+  margin: 40rpx 24rpx 60rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  height: 96rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logout-btn:active {
+  background: #f5f6fa;
+}
+
+.logout-text {
+  font-size: 30rpx;
+  color: #f5222d;
+}
+
+/* iOS blue-white profile refresh */
+page,
+.page {
+  background: linear-gradient(180deg, #f7fbff 0%, #edf5ff 100%);
+}
+
+.header-bg {
+  padding: 92rpx 40rpx 86rpx;
+  padding-top: calc(92rpx + env(safe-area-inset-top));
+  border-bottom-left-radius: 56rpx;
+  border-bottom-right-radius: 56rpx;
+  background: linear-gradient(135deg, #1e40af 0%, #2f6df6 62%, #6ea0ff 100%);
+  box-shadow: 0 24rpx 70rpx rgba(31, 78, 154, 0.2);
+}
+
+.avatar,
+.avatar-placeholder,
+.avatar-placeholder-img {
+  box-shadow: 0 14rpx 34rpx rgba(15, 23, 42, 0.16);
+}
+
+.wechat-login-card,
+.stats-card,
+.menu-group,
+.logout-btn {
+  border-radius: 28rpx;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1rpx solid rgba(47, 109, 246, 0.08);
+  box-shadow: 0 18rpx 46rpx rgba(31, 78, 154, 0.1);
+}
+
+.stats-card {
+  margin-top: -44rpx;
+}
+
+.stat-num,
+.menu-text,
+.wechat-title {
+  color: #111827;
+}
+
+.stat-label,
+.section-label,
+.wechat-desc {
+  color: #526174;
+}
+
+.wechat-login-btn {
+  border-radius: 48rpx;
+  background: linear-gradient(135deg, #5f8cff 0%, #2f6df6 100%);
+  box-shadow: 0 16rpx 40rpx rgba(47, 109, 246, 0.26);
+}
+
+.menu-item:active,
+.logout-btn:active {
+  background: #f3f8ff;
+}
+
+.logout-btn,
+.menu-item,
+.wechat-login-btn,
+.stats-card {
+  transition: transform 160ms ease, opacity 160ms ease;
+}
+
+.logout-btn:active,
+.menu-item:active,
+.wechat-login-btn:active,
+.stats-card:active {
+  transform: scale(0.985);
+}

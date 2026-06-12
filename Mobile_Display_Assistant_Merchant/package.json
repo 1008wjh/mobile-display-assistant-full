@@ -1,0 +1,8 @@
+{
+  "name": "mobile-display-assistant-merchant",
+  "version": "1.0.0",
+  "description": "太和二手手机交易平台-商家端",
+  "dependencies": {
+    "@tencentcloud/chat": "^3.6.5"
+  }
+}

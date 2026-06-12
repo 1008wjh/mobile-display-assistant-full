@@ -1,0 +1,115 @@
+<view class="page-container">
+  <view class="goods-card-wrapper" wx:if="{{phoneInfo}}">
+    <view class="goods-card" bindtap="goToPhoneDetail">
+      <image class="goods-img" src="{{phoneInfo.image || '/assets/icons/home.png'}}" mode="aspectFill" />
+      <view class="goods-info">
+        <view class="goods-title">{{phoneInfo.name || phoneInfo.phoneName}}</view>
+        <view class="goods-price">¥{{phoneInfo.price}}</view>
+      </view>
+      <text class="arrow">›</text>
+    </view>
+  </view>
+
+  <scroll-view
+    class="chat-scroll"
+    scroll-y
+    scroll-into-view="{{scrollToMessage}}"
+    scroll-with-animation
+    enhanced
+    show-scrollbar="{{false}}"
+    bindtap="hideKeyboard"
+    bindscrolltoupper="loadMoreMessages"
+    upper-threshold="80"
+  >
+    <view class="message-list">
+      <block wx:for="{{messages}}" wx:key="id">
+        <view class="time-divider" wx:if="{{item.showTime}}">
+          <text>{{item.timeFormatted}}</text>
+        </view>
+
+        <view
+          id="msg-{{item.id}}"
+          class="message-row {{item.senderType === 2 ? 'message-right' : 'message-left'}}"
+          bindlongpress="onMessageLongPress"
+          data-message-id="{{item.id}}"
+          data-sender-type="{{item.senderType}}"
+        >
+          <image
+            wx:if="{{item.senderType !== 2}}"
+            class="avatar avatar-clickable"
+            src="{{userAvatar || '/assets/icons/profile.png'}}"
+            mode="aspectFill"
+            bindtap="goUserHome"
+          />
+
+          <view class="bubble-wrapper">
+            <view wx:if="{{item.isProductCard && !item.revoked}}" class="bubble product-card" catchtap="onProductCardTap" data-product-id="{{item.productCardData.id}}">
+              <image class="card-img" src="{{item.productCardData.image || '/assets/icons/home.png'}}" mode="aspectFill" />
+              <view class="card-info">
+                <view class="card-title">{{item.productCardData.name}}</view>
+                <view class="card-spec" wx:if="{{item.productCardData.spec}}">{{item.productCardData.spec}}</view>
+                <view class="card-price">¥{{item.productCardData.price}}</view>
+              </view>
+            </view>
+
+            <view wx:else class="bubble {{item.senderType === 2 ? 'bubble-primary' : 'bubble-default'}}">
+              <block wx:if="{{item.revoked}}">
+                <text class="bubble-text revoked-text">[已撤回的消息]</text>
+              </block>
+              <block wx:elif="{{item.msgType === 2}}">
+                <image class="bubble-image" src="{{item.content}}" mode="widthFix" bindtap="previewImage" data-url="{{item.content}}" />
+              </block>
+              <block wx:else>
+                <view class="bubble-text">{{item.displayContent || item.content}}</view>
+              </block>
+            </view>
+
+            <view wx:if="{{item.sendStatus === 'sending'}}" class="msg-status msg-status-sending">发送中...</view>
+            <view wx:if="{{item.sendStatus === 'failed'}}" class="msg-status msg-status-failed">发送失败</view>
+          </view>
+
+          <image
+            wx:if="{{item.senderType === 2}}"
+            class="avatar avatar-clickable"
+            src="{{merchantAvatar || '/assets/icons/profile.png'}}"
+            mode="aspectFill"
+            bindtap="goMerchantHome"
+          />
+        </view>
+      </block>
+    </view>
+    <view class="scroll-bottom-padding"></view>
+  </scroll-view>
+
+  <view class="image-preview-bar" wx:if="{{imagePath}}">
+    <image class="preview-image" src="{{imagePath}}" mode="aspectFill" />
+    <view class="preview-del" bindtap="removeImage">×</view>
+  </view>
+
+  <view class="input-bar" style="bottom: {{keyboardHeight}}px;">
+    <view class="attach-btn" bindtap="chooseImage">
+      <image class="attach-icon-img" src="/assets/icons/attach.png" mode="aspectFit" />
+    </view>
+
+    <view class="input-wrapper">
+      <input
+        class="chat-input"
+        value="{{inputValue}}"
+        placeholder="请输入消息..."
+        confirm-type="send"
+        bindinput="onInput"
+        bindconfirm="sendMessage"
+        bindfocus="onFocus"
+        bindblur="onBlur"
+        adjust-position="{{false}}"
+      />
+    </view>
+
+    <view
+      class="send-btn {{inputValue.length > 0 || imagePath ? 'send-btn-active' : ''}}"
+      bindtap="sendMessage"
+    >
+      发送
+    </view>
+  </view>
+</view>

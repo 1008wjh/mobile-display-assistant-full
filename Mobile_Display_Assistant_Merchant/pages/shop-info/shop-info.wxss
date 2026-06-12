@@ -1,0 +1,140 @@
+page { background-color: #F5F5F7; }
+.shop-info-page { padding: 30rpx 0; }
+.form-group { background: #fff; padding: 0 32rpx; border-top: 1rpx solid #eee; border-bottom: 1rpx solid #eee; }
+.form-item { display: flex; align-items: center; justify-content: space-between; min-height: 104rpx; border-bottom: 1rpx solid #eee; }
+.form-item.no-border { border-bottom: none; }
+.align-top { align-items: flex-start; padding-top: 30rpx; padding-bottom: 30rpx; }
+.item-label { font-size: 30rpx; color: #333; min-width: 140rpx; }
+.item-input { flex: 1; text-align: right; font-size: 30rpx; color: #666; }
+.item-textarea { flex: 1; text-align: right; font-size: 30rpx; color: #666; height: 120rpx; }
+.avatar-item { height: 140rpx; }
+.item-right { display: flex; align-items: center; }
+.shop-logo { width: 80rpx; height: 80rpx; border-radius: 12rpx; background: #eee; }
+.license-item { min-height: 230rpx; }
+.license-upload { flex: 1; }
+.license-add { height: 180rpx; border: 2rpx dashed #D9D9D9; border-radius: 16rpx; background: #FAFAFA; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.add-icon { font-size: 56rpx; color: #999; line-height: 1; }
+.add-text { margin-top: 10rpx; font-size: 26rpx; color: #999; }
+.license-preview { position: relative; height: 180rpx; border-radius: 16rpx; overflow: hidden; }
+.license-image { width: 100%; height: 100%; }
+.license-remove { position: absolute; top: 12rpx; right: 12rpx; width: 48rpx; height: 48rpx; border-radius: 50%; background: rgba(0, 0, 0, 0.6); display: flex; align-items: center; justify-content: center; }
+.remove-icon { color: #fff; font-size: 32rpx; line-height: 1; }
+.arrow { color: #ccc; margin-left: 16rpx; }
+.time-item { justify-content: flex-start; }
+.time-picker { min-width: 150rpx; height: 64rpx; padding: 0 20rpx; border-radius: 16rpx; background: #F4F8FF; display: flex; align-items: center; justify-content: center; box-sizing: border-box; }
+.picker-text { font-size: 30rpx; color: #1890FF; }
+.time-divider { margin: 0 20rpx; color: #999; }
+.save-btn { margin: 60rpx 32rpx; background: #1890FF; color: #fff; text-align: center; height: 90rpx; line-height: 90rpx; border-radius: 45rpx; font-size: 32rpx; }
+
+/* iOS blue-white shop info refresh */
+page {
+  background: linear-gradient(180deg, #f7fbff 0%, #edf5ff 100%);
+}
+
+.shop-info-page {
+  padding: 28rpx;
+}
+
+.form-group {
+  padding: 0 28rpx;
+  border: 1rpx solid rgba(47, 109, 246, 0.08);
+  border-radius: 28rpx;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 18rpx 46rpx rgba(31, 78, 154, 0.1);
+}
+
+.form-item {
+  border-bottom-color: rgba(47, 109, 246, 0.08);
+}
+
+.shop-logo {
+  border-radius: 22rpx;
+  background: linear-gradient(145deg, #eef5ff, #ffffff);
+}
+
+.license-add {
+  background: linear-gradient(145deg, #f7fbff, #ffffff);
+  border-color: rgba(47, 109, 246, 0.22);
+}
+
+.picker-text {
+  color: #2f6df6;
+}
+
+.time-picker {
+  background: rgba(47, 109, 246, 0.08);
+}
+
+.save-btn {
+  margin: 60rpx 4rpx;
+  background: linear-gradient(135deg, #5f8cff 0%, #2f6df6 100%);
+  box-shadow: 0 16rpx 40rpx rgba(47, 109, 246, 0.26);
+}
+
+/* 审核状态提示样式 */
+.audit-tip {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 28rpx;
+  margin-bottom: 20rpx;
+  border-radius: 16rpx;
+  background: linear-gradient(135deg, #FFF7E6 0%, #FFF1CC 100%);
+  border: 1rpx solid #FFD599;
+}
+
+.audit-tip.rejected {
+  background: linear-gradient(135deg, #FFF2F0 0%, #FFCCC7 100%);
+  border-color: #FFA39E;
+}
+
+.audit-icon {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.audit-icon.pending {
+  background: #FAAD14;
+  color: #fff;
+}
+
+.audit-icon.rejected {
+  background: #FF4D4F;
+  color: #fff;
+}
+
+.audit-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.audit-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 6rpx;
+}
+
+.audit-desc {
+  font-size: 24rpx;
+  color: #666;
+}
+
+/* 禁用状态样式 */
+.form-item.disabled {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.save-btn.disabled {
+  background: #ccc;
+  box-shadow: none;
+  pointer-events: none;
+}

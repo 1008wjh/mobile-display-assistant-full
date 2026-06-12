@@ -1,0 +1,57 @@
+<view class="status-page">
+  <view wx:if="{{loading}}" class="loading-state">
+    <text>加载中...</text>
+  </view>
+
+  <view wx:elif="{{!info}}" class="status-card">
+    <view class="status-icon">📋</view>
+    <view class="status-title">未提交申请</view>
+    <view class="status-desc">您还未提交商家入驻申请，请先提交申请等待管理员审核</view>
+    <view class="btn-primary action-btn" bindtap="goApply">立即申请</view>
+  </view>
+
+  <view wx:elif="{{info.status === 1}}" class="status-card">
+    <view class="status-icon">⏳</view>
+    <view class="status-title status-pending-text">审核中</view>
+    <view class="status-desc">您的申请正在审核中，请耐心等待管理员审核</view>
+    <view class="shop-info">
+      <view class="info-item">
+        <text class="info-label">店铺名称：</text>
+        <text class="info-value">{{info.shopName}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">联系电话：</text>
+        <text class="info-value">{{info.contactPhone}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">申请时间：</text>
+        <text class="info-value">{{info.createdAt}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:elif="{{info.status === 2}}" class="status-card">
+    <view class="status-icon">✅</view>
+    <view class="status-title status-success-text">已通过</view>
+    <view class="status-desc">恭喜，您的商家入驻申请已通过审核</view>
+    <view class="shop-info">
+      <view class="info-item">
+        <text class="info-label">店铺名称：</text>
+        <text class="info-value">{{info.shopName}}</text>
+      </view>
+    </view>
+    <view class="tip-text">请重新登录以使用商家功能</view>
+    <view class="btn-primary action-btn" bindtap="goLogin">重新登录</view>
+  </view>
+
+  <view wx:elif="{{info.status === 3}}" class="status-card">
+    <view class="status-icon">❌</view>
+    <view class="status-title status-error-text">已拒绝</view>
+    <view class="status-desc">很抱歉，您的申请未通过审核</view>
+    <view class="reject-reason" wx:if="{{info.rejectReason}}">
+      <text class="reason-label">拒绝原因：</text>
+      <text class="reason-value">{{info.rejectReason}}</text>
+    </view>
+    <view class="btn-warning action-btn" bindtap="goApply">重新申请</view>
+  </view>
+</view>

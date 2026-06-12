@@ -1,0 +1,76 @@
+<view class="inventory-page">
+  <view class="search-bar">
+    <view class="search-box">
+      <image class="search-icon-img" src="/assets/icons/search.png" mode="aspectFit" />
+      <input class="search-input" placeholder="搜索品牌、型号、颜色" placeholder-class="search-placeholder"
+             value="{{keyword}}" bindinput="onSearchInput" bindconfirm="onSearchConfirm" confirm-type="search" />
+      <text class="search-clear" wx:if="{{keyword}}" catchtap="clearSearch">✕</text>
+    </view>
+  </view>
+
+  <view class="tabs">
+    <view class="tab-item {{currentStatus === '' ? 'active' : ''}}" bindtap="switchTab" data-status="">全部</view>
+    <view class="tab-item {{currentStatus === 1 ? 'active' : ''}}" bindtap="switchTab" data-status="{{1}}">已上架</view>
+    <view class="tab-item {{currentStatus === 4 ? 'active' : ''}}" bindtap="switchTab" data-status="{{4}}">待审核</view>
+    <view class="tab-item {{currentStatus === 5 ? 'active' : ''}}" bindtap="switchTab" data-status="{{5}}">已拒绝</view>
+    <view class="tab-item {{currentStatus === 2 ? 'active' : ''}}" bindtap="switchTab" data-status="{{2}}">已下架</view>
+  </view>
+
+  <scroll-view class="list-container" scroll-y bindscrolltolower="onLoadMore">
+    <block wx:if="{{list.length > 0}}">
+      <view class="goods-card" wx:for="{{list}}" wx:key="itemId">
+
+        <view class="goods-body">
+          <image class="goods-img" src="{{item.coverImage || '/assets/default-phone.png'}}" mode="aspectFill"></image>
+          <view class="goods-info">
+            <view class="goods-title">{{item.brand}} {{item.model}}</view>
+            <view class="goods-config">{{item.specText}} {{item.conditionText ? '| ' + item.conditionText : ''}}</view>
+            <view class="goods-price">
+              <text class="price-symbol">¥</text>{{item.price}}
+            </view>
+          </view>
+          <view class="status-tag status-{{item.status}}">{{item.statusText}}</view>
+        </view>
+
+        <view class="goods-actions">
+
+          <block wx:if="{{item.status === 1}}">
+            <view class="btn default-btn" catchtap="handleViewDetail" data-id="{{item.itemId}}">查看详情</view>
+            <view class="btn danger-btn" catchtap="handleOffline" data-id="{{item.itemId}}">下架</view>
+            <view class="btn primary-btn" catchtap="handleEdit" data-id="{{item.itemId}}">编辑货源</view>
+          </block>
+
+          <block wx:if="{{item.status === 4}}">
+            <view class="btn default-btn" catchtap="handleViewDetail" data-id="{{item.itemId}}">查看详情</view>
+            <view class="btn primary-btn" catchtap="handleEdit" data-id="{{item.itemId}}">修改资料</view>
+          </block>
+
+          <block wx:if="{{item.status === 5}}">
+            <view class="btn default-btn" catchtap="handleViewDetail" data-id="{{item.itemId}}">查看详情</view>
+            <view class="btn default-btn" catchtap="handleViewReason" data-reason="{{item.rejectReason}}">查看原因</view>
+            <view class="btn default-btn" catchtap="handleEdit" data-id="{{item.itemId}}">修改</view>
+            <view class="btn primary-btn" catchtap="handleResubmit" data-id="{{item.itemId}}">重新提交</view>
+          </block>
+
+          <block wx:if="{{item.status === 6}}">
+            <view class="btn default-btn" catchtap="handleViewDetail" data-id="{{item.itemId}}">查看详情</view>
+            <view class="btn default-btn" catchtap="handleViewReason" data-title="下架原因" data-reason="{{item.rejectReason}}">查看原因</view>
+          </block>
+
+          <block wx:if="{{item.status === 2}}">
+            <view class="btn default-btn" catchtap="handleViewDetail" data-id="{{item.itemId}}">查看详情</view>
+            <view class="btn danger-btn" catchtap="handleDelete" data-id="{{item.itemId}}">删除</view>
+            <view class="btn default-btn" catchtap="handleEdit" data-id="{{item.itemId}}">编辑</view>
+            <view class="btn primary-btn" catchtap="handleRepublish" data-id="{{item.itemId}}">重新上架</view>
+          </block>
+
+        </view>
+      </view>
+    </block>
+
+    <view class="empty-state" wx:else>
+      <image class="empty-illustration" src="/assets/placeholders/empty-products.png" mode="aspectFit" />
+      <text class="empty-text">该分类下暂无货源</text>
+    </view>
+  </scroll-view>
+</view>

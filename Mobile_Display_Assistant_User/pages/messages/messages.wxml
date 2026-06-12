@@ -1,0 +1,66 @@
+<view class="page">
+  <view class="page-header" style="height: {{navHeight}}px; padding-top: {{navTop}}px;">
+    <text class="page-title">消息列表</text>
+  </view>
+
+  <scroll-view
+    class="conversation-scroll"
+    scroll-y
+    bindscrolltolower="onReachBottom"
+    lower-threshold="100"
+    refresher-enabled
+    bindrefresherrefresh="onPullDownRefresh"
+    refresher-triggered="{{refreshing}}"
+  >
+    <view class="conversation-list" wx:if="{{list.length > 0}}">
+      <view
+        class="conversation-item"
+        wx:for="{{list}}"
+        wx:key="id"
+        bindtap="goChat"
+        data-id="{{item.id}}"
+        data-merchant-id="{{item.merchantId}}"
+        data-name="{{item.merchantName}}"
+        data-avatar="{{item.merchantAvatar}}"
+        data-phone="{{item.phoneInfo}}"
+      >
+        <view class="item-left">
+          <view class="avatar">
+            <image wx:if="{{item.merchantAvatar}}" class="avatar-img" src="{{item.merchantAvatar}}" mode="aspectFill" />
+            <image wx:else class="avatar-img" src="/assets/icons/profile.png" mode="aspectFill" />
+          </view>
+          <view class="content-wrapper">
+            <view class="item-top">
+              <text class="name">{{item.merchantName || '商家'}}</text>
+              <text class="time">{{item.timeFormatted}}</text>
+            </view>
+            <view class="item-bottom">
+              <text class="preview">{{item.lastMsgContent || '暂无消息'}}</text>
+            </view>
+          </view>
+        </view>
+
+        <view class="item-right">
+          <view class="badge" wx:if="{{item.unreadCount > 0}}">
+            <text>{{item.unreadCount > 99 ? '99+' : item.unreadCount}}</text>
+          </view>
+          <text class="arrow">›</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty" wx:if="{{list.length === 0 && !loading}}">
+      <image class="empty-illustration" src="/assets/placeholders/empty-messages.png" mode="aspectFit" />
+      <text class="empty-text">暂无消息</text>
+      <text class="empty-hint">去商品详情页联系商家</text>
+    </view>
+
+    <view class="loading" wx:if="{{loading && list.length === 0}}">
+      <text class="loading-text">加载中...</text>
+    </view>
+
+    <view class="no-more" wx:if="{{!hasMore && list.length > 0}}">
+      <text class="no-more-text">没有更多会话了</text>
+    </view>
+  </scroll-view>
+</view>

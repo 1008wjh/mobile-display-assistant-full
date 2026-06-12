@@ -1,0 +1,48 @@
+<!--pages/history/history.wxml-->
+<view class="page">
+  <view class="nav-bar" style="height: {{navBarHeight}}px; padding-top: {{navPaddingTop}}px;">
+    <view class="nav-back" bindtap="goBack"><view class="nav-back-icon"></view></view>
+    <text class="nav-title">浏览足迹</text>
+    <view class="nav-placeholder"></view>
+  </view>
+
+  <scroll-view class="scrollarea" scroll-y enhanced show-scrollbar="{{false}}">
+    <view wx:if="{{loading}}" class="empty-wrap"><text class="empty-text">加载中...</text></view>
+
+    <view wx:elif="{{list.length === 0}}" class="empty-wrap">
+      <image class="empty-illustration" src="/assets/placeholders/empty-history.png" mode="aspectFit" />
+      <text class="empty-text">暂无浏览记录</text>
+    </view>
+
+    <view wx:else class="grid">
+      <view class="col">
+        <view class="card" wx:for="{{leftList}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+          <image class="card-img" src="{{item.image}}" mode="aspectFill" />
+          <view class="card-time-badge"><text class="card-time-text">{{item.viewedAt}}</text></view>
+          <view class="card-body">
+            <text class="card-name">{{item.name}}</text>
+            <text class="card-tags">{{item.tags.join(' | ')}}</text>
+            <view class="card-footer">
+              <text class="card-price">¥{{item.price}}</text>
+              <text class="card-arrow">›</text>
+            </view>
+          </view>
+        </view>
+      </view>
+      <view class="col">
+        <view class="card" wx:for="{{rightList}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+          <image class="card-img" src="{{item.image}}" mode="aspectFill" />
+          <view class="card-time-badge"><text class="card-time-text">{{item.viewedAt}}</text></view>
+          <view class="card-body">
+            <text class="card-name">{{item.name}}</text>
+            <text class="card-tags">{{item.tags.join(' | ')}}</text>
+            <view class="card-footer">
+              <text class="card-price">¥{{item.price}}</text>
+              <text class="card-arrow">›</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+</view>

@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "消息",
+  "navigationBarBackgroundColor": "#FFFFFF",
+  "navigationBarTextStyle": "black",
+  "enablePullDownRefresh": true,
+  "backgroundColor": "#edf5ff"
+}

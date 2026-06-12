@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "我的货源",
+  "navigationBarBackgroundColor": "#FFFFFF",
+  "navigationBarTextStyle": "black",
+  "enablePullDownRefresh": true,
+  "backgroundColor": "#edf5ff"
+}

@@ -1,0 +1,21 @@
+<view class="page">
+  <view class="poster-wrap" wx:if="{{!posterPath}}">
+    <view class="loading-tip">正在生成海报...</view>
+  </view>
+
+  <!-- 海报预览 -->
+  <image wx:if="{{posterPath}}" class="poster-img" src="{{posterPath}}" mode="widthFix" />
+
+  <!-- 操作按钮 -->
+  <view class="action-bar" wx:if="{{posterPath}}">
+    <view class="btn-save" bindtap="onSaveToAlbum">
+      <text class="btn-text">保存到相册</text>
+    </view>
+    <button class="btn-share" bindtap="onSharePoster">
+      <text class="btn-text">分享给好友</text>
+    </button>
+  </view>
+
+  <!-- 隐藏的 canvas -->
+  <canvas type="2d" id="posterCanvas" class="hidden-canvas" />
+</view>

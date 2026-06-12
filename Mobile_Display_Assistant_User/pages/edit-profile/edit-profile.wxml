@@ -1,0 +1,91 @@
+<!--pages/edit-profile/edit-profile.wxml-->
+<view class="page">
+
+  <!-- 自定义导航栏 -->
+  <view class="nav-bar" style="height: {{navBarHeight}}px; padding-top: {{navPaddingTop}}px;">
+    <view class="nav-back" bindtap="goBack">
+      <view class="nav-back-icon"></view>
+    </view>
+    <text class="nav-title">编辑个人资料</text>
+    <view class="nav-placeholder"></view>
+  </view>
+
+  <scroll-view class="scrollarea" scroll-y enhanced show-scrollbar="{{false}}">
+
+    <!-- 头像区域 -->
+    <view class="avatar-section">
+      <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+        <view class="avatar-wrap">
+          <image
+            class="avatar-img"
+            src="{{form.avatar || '/assets/default-avatar.png'}}"
+            mode="aspectFill"
+          />
+          <view class="avatar-edit-badge">
+            <text class="avatar-edit-icon">✎</text>
+          </view>
+        </view>
+      </button>
+      <text class="avatar-hint">点击更换头像</text>
+    </view>
+
+    <!-- 基本信息表单 -->
+    <view class="form-card">
+      <text class="form-section-title">基本信息</text>
+
+      <view class="form-item">
+        <text class="form-label">昵称</text>
+        <input
+          class="form-input"
+          type="nickname"
+          value="{{form.nickname}}"
+          placeholder="请输入昵称"
+          placeholder-class="form-placeholder"
+          maxlength="20"
+          bindinput="onNicknameInput"
+          bindblur="onNicknameBlur"
+        />
+      </view>
+
+      <view class="form-divider"></view>
+
+      <view class="form-item">
+        <text class="form-label">联系电话</text>
+        <input
+          class="form-input"
+          value="{{form.phone}}"
+          placeholder="请输入联系电话"
+          placeholder-class="form-placeholder"
+          type="number"
+          maxlength="11"
+          bindinput="onPhoneInput"
+        />
+      </view>
+
+      <view class="form-divider"></view>
+
+      <view class="form-item form-item-textarea">
+        <text class="form-label">个人简介</text>
+        <textarea
+          class="form-textarea"
+          value="{{form.bio}}"
+          placeholder="介绍一下自己吧..."
+          placeholder-class="form-placeholder"
+          maxlength="100"
+          auto-height
+          bindinput="onBioInput"
+        />
+      </view>
+    </view>
+
+    <view style="height: 160rpx;"></view>
+  </scroll-view>
+
+  <!-- 底部保存按钮 -->
+  <view class="bottom-bar">
+    <view class="btn-save {{saving ? 'btn-saving' : ''}}" bindtap="save">
+      <text class="btn-save-text">{{saving ? '保存中...' : '保存修改'}}</text>
+    </view>
+  </view>
+
+</view>

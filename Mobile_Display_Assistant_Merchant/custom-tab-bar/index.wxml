@@ -1,0 +1,48 @@
+<view class="tab-bar-safe-area">
+  <view class="tab-bar">
+    
+    <view class="tab-item" bindtap="switchTab" data-index="0" data-url="/pages/home/home">
+      <view class="icon-container" style="opacity: {{selected === 0 ? '1' : '0.5'}};">
+        <image wx:if="{{selected === 0}}" class="menu-icon-img" src="/assets/icons/merchant-home-active.png" mode="aspectFit" />
+        <image wx:else class="menu-icon-img" src="/assets/icons/merchant-home.png" mode="aspectFit" />
+      </view>
+      <text class="tab-text {{selected === 0 ? 'active' : ''}}">首页</text>
+    </view>
+
+    <view class="tab-item" bindtap="switchTab" data-index="1" data-url="/pages/inventory/inventory">
+      <view class="icon-container" style="opacity: {{selected === 1 ? '1' : '0.5'}};">
+        <image wx:if="{{selected === 1}}" class="menu-icon-img" src="/assets/icons/inventory-active.png" mode="aspectFit" />
+        <image wx:else class="menu-icon-img" src="/assets/icons/inventory.png" mode="aspectFit" />
+        <view class="badge-dot" wx:if="{{inventoryCount > 0}}">{{inventoryCount > 99 ? '99+' : inventoryCount}}</view>
+      </view>
+      <text class="tab-text {{selected === 1 ? 'active' : ''}}">货源</text>
+    </view>
+
+    <view class="tab-item" bindtap="switchTab" data-index="2" data-url="/pages/publish/publish">
+      <view class="publish-btn-wrapper" style="opacity: {{selected === 2 ? '1' : '0.85'}};">
+        <view class="publish-btn">
+          <image class="publish-icon-img" src="/assets/icons/publish.png" mode="aspectFit" />
+        </view>
+      </view>
+      <text class="tab-text {{selected === 2 ? 'active' : ''}}">发布</text>
+    </view>
+
+    <view class="tab-item" bindtap="switchTab" data-index="3" data-url="/pages/messages/messages">
+      <view class="icon-container" style="opacity: {{selected === 3 ? '1' : '0.5'}};">
+        <image wx:if="{{selected === 3}}" class="menu-icon-img" src="/assets/icons/message-active.png" mode="aspectFit" />
+        <image wx:else class="menu-icon-img" src="/assets/icons/message.png" mode="aspectFit" />
+        <view class="badge-dot" wx:if="{{messageCount > 0}}">{{messageCount > 99 ? '99+' : messageCount}}</view>
+      </view>
+      <text class="tab-text {{selected === 3 ? 'active' : ''}}">消息</text>
+    </view>
+
+    <view class="tab-item" bindtap="switchTab" data-index="4" data-url="/pages/profile/profile">
+      <view class="icon-container" style="opacity: {{selected === 4 ? '1' : '0.5'}};">
+        <image wx:if="{{selected === 4}}" class="menu-icon-img" src="/assets/icons/profile-active.png" mode="aspectFit" />
+        <image wx:else class="menu-icon-img" src="/assets/icons/profile.png" mode="aspectFit" />
+      </view>
+      <text class="tab-text {{selected === 4 ? 'active' : ''}}">我的</text>
+    </view>
+
+  </view>
+</view>

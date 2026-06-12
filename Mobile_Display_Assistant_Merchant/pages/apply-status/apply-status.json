@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "申请状态",
+  "usingComponents": {
+    "icon": "/components/icon/icon"
+  }
+}

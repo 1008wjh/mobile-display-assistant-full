@@ -1,0 +1,107 @@
+<view class="detail-page" wx:if="{{phone}}">
+
+  <!-- 图片轮播 -->
+  <swiper class="image-swiper" indicator-dots="{{images.length > 1}}" indicator-color="rgba(255,255,255,0.5)" indicator-active-color="#FFFFFF" current="{{currentImageIndex}}" bindchange="onImageChange" autoplay circular>
+    <swiper-item wx:for="{{images}}" wx:key="*this">
+      <image class="swiper-img" src="{{item}}" mode="aspectFill" bindtap="previewImage" data-src="{{item}}"></image>
+    </swiper-item>
+    <swiper-item wx:if="{{!images.length}}">
+      <image class="swiper-img" src="/assets/default-phone.png" mode="aspectFill"></image>
+    </swiper-item>
+  </swiper>
+
+  <!-- 价格与状态 -->
+  <view class="price-section">
+    <view class="price-row">
+      <view class="price-display">
+        <text class="price-symbol">¥</text>
+        <text class="price-value">{{phone.price}}</text>
+      </view>
+      <view class="original-price" wx:if="{{phone.originalPrice}}">新机参考 ¥{{phone.originalPrice}}</view>
+    </view>
+    <view class="status-tag status-{{phone.status}}">{{phone.statusText}}</view>
+  </view>
+
+  <!-- 机型信息 -->
+  <view class="detail-card">
+    <view class="card-title">机型信息</view>
+    <view class="info-row">
+      <text class="info-label">品牌型号</text>
+      <text class="info-value">{{phone.deviceName}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">规格</text>
+      <text class="info-value">{{phone.color}} | {{phone.ram}}+{{phone.rom}} | {{phone.networkType}}</text>
+    </view>
+  </view>
+
+  <!-- 机器实况 -->
+  <view class="detail-card">
+    <view class="card-title">机器实况</view>
+    <view class="info-row">
+      <text class="info-label">设备成色</text>
+      <text class="info-value">{{phone.conditionText}}</text>
+    </view>
+    <view class="info-row" wx:if="{{phone.conditionDesc}}">
+      <text class="info-label">成色描述</text>
+      <text class="info-value">{{phone.conditionDesc}}</text>
+    </view>
+    <view class="info-row" wx:if="{{phone.batteryHealth !== null}}">
+      <text class="info-label">电池健康</text>
+      <text class="info-value">{{phone.batteryHealth}}%</text>
+    </view>
+    <view class="info-row" wx:if="{{phone.screenCondition}}">
+      <text class="info-label">屏幕状况</text>
+      <text class="info-value">{{phone.screenCondition}}</text>
+    </view>
+    <view class="info-row" wx:if="{{phone.bodyCondition}}">
+      <text class="info-label">机身状况</text>
+      <text class="info-value">{{phone.bodyCondition}}</text>
+    </view>
+    <view class="info-row" wx:if="{{phone.warrantyStatus}}">
+      <text class="info-label">保修状态</text>
+      <text class="info-value">{{phone.warrantyStatus}}</text>
+    </view>
+    <view class="info-row" wx:if="{{phone.repairHistory}}">
+      <text class="info-label">维修历史</text>
+      <text class="info-value">{{phone.repairHistory}}</text>
+    </view>
+    <view class="info-row" wx:if="{{phone.accessories}}">
+      <text class="info-label">配件清单</text>
+      <text class="info-value">{{phone.accessories}}</text>
+    </view>
+  </view>
+
+  <!-- 商品描述 -->
+  <view class="detail-card" wx:if="{{phone.description}}">
+    <view class="card-title">商品描述</view>
+    <view class="description-text">{{phone.description}}</view>
+  </view>
+
+  <!-- 浏览数据 -->
+  <view class="detail-card">
+    <view class="stats-row">
+      <view class="stat-item">
+        <text class="stat-text">浏览 {{phone.views}} 次</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-text">收藏 {{phone.collections}} 次</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 驳回/下架原因 -->
+  <view class="detail-card reject-card" wx:if="{{(phone.status === 5 || phone.status === 6) && phone.rejectReason}}">
+    <view class="card-title" style="color: #FF4D4F;">{{phone.status === 6 ? '下架原因' : '驳回原因'}}</view>
+    <view class="reject-content">{{phone.rejectReason}}</view>
+  </view>
+
+  <!-- 底部操作 -->
+  <view class="bottom-actions">
+    <view class="btn-primary action-btn" bindtap="handleEdit">编辑货源</view>
+  </view>
+</view>
+
+<view wx:else class="loading-state">
+  <text>加载中...</text>
+</view>

@@ -1,0 +1,222 @@
+/* pages/edit-profile/edit-profile.wxss */
+page {
+  height: 100vh;
+  background: #f5f6fa;
+}
+
+.page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f5f6fa;
+}
+
+/* 导航栏 */
+.nav-bar {
+  background: #fff;
+  display: flex;
+  align-items: flex-start;
+  padding-left: 16rpx;
+  padding-right: 16rpx;
+  box-sizing: border-box;
+}
+
+.nav-back {
+  width: 72rpx;
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-back-icon {
+  width: 36rpx;
+  height: 36rpx;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-back-icon::before {
+  content: '';
+  position: absolute;
+  left: 6rpx;
+  top: 2rpx;
+  width: 22rpx;
+  height: 22rpx;
+  border-left: 5rpx solid #333;
+  border-bottom: 5rpx solid #333;
+  border-radius: 3rpx;
+  transform: rotate(45deg);
+}
+
+.nav-title {
+  flex: 1;
+  text-align: center;
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.nav-placeholder {
+  width: 72rpx;
+}
+
+/* 滚动区域 */
+.scrollarea {
+  flex: 1;
+  overflow-y: hidden;
+}
+
+/* 头像区域 */
+.avatar-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #fff;
+  padding: 48rpx 0 36rpx;
+  margin: 24rpx 24rpx 0;
+  border-radius: 20rpx;
+}
+
+.avatar-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  line-height: 1;
+}
+
+.avatar-btn::after {
+  border: none;
+}
+
+.avatar-wrap {
+  position: relative;
+  width: 160rpx;
+  height: 160rpx;
+  margin-bottom: 20rpx;
+}
+
+.avatar-img {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 80rpx;
+  background: #e0e0e0;
+}
+
+.avatar-edit-badge {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 52rpx;
+  height: 52rpx;
+  border-radius: 26rpx;
+  background: #1677ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 4rpx solid #fff;
+}
+
+.avatar-edit-icon {
+  font-size: 26rpx;
+  color: #fff;
+}
+
+.avatar-hint {
+  font-size: 26rpx;
+  color: #999;
+}
+
+/* 表单卡片 */
+.form-card {
+  background: #fff;
+  border-radius: 20rpx;
+  margin: 24rpx 24rpx 0;
+  padding: 0 28rpx;
+}
+
+.form-section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1a1a1a;
+  display: block;
+  padding: 28rpx 0 20rpx;
+}
+
+.form-item {
+  padding: 20rpx 0;
+}
+
+.form-item-textarea {
+  padding-bottom: 28rpx;
+}
+
+.form-label {
+  font-size: 26rpx;
+  color: #999;
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+.form-input {
+  width: 100%;
+  height: 72rpx;
+  background: #f5f6fa;
+  border-radius: 12rpx;
+  padding: 0 24rpx;
+  font-size: 30rpx;
+  color: #1a1a1a;
+  box-sizing: border-box;
+}
+
+.form-textarea {
+  width: 100%;
+  min-height: 120rpx;
+  background: #f5f6fa;
+  border-radius: 12rpx;
+  padding: 20rpx 24rpx;
+  font-size: 30rpx;
+  color: #1a1a1a;
+  box-sizing: border-box;
+  line-height: 1.6;
+}
+
+.form-placeholder {
+  color: #bbb;
+  font-size: 30rpx;
+}
+
+.form-divider {
+  height: 1rpx;
+  background: #f5f6fa;
+}
+
+/* 底部保存按钮 */
+.bottom-bar {
+  padding: 16rpx 24rpx;
+  padding-bottom: calc(16rpx + env(safe-area-inset-bottom));
+  background: #fff;
+  box-shadow: 0 -2rpx 12rpx rgba(0,0,0,0.06);
+}
+
+.btn-save {
+  height: 96rpx;
+  border-radius: 48rpx;
+  background: #1677ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-save.btn-saving {
+  background: #91caff;
+}
+
+.btn-save-text {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #fff;
+}

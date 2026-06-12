@@ -1,0 +1,111 @@
+<!--pages/profile/profile.wxml-->
+<view class="page">
+
+  <!-- 未登录 -->
+  <view wx:if="{{!isLoggedIn}}" class="login-wrap">
+    <view class="header-bg">
+      <image class="avatar-placeholder-img" src="/assets/default-avatar.png" mode="aspectFit" />
+      <text class="login-hint">登录后体验完整功能</text>
+    </view>
+
+    <view class="wechat-login-card">
+      <text class="wechat-title">微信授权登录</text>
+      <text class="wechat-desc">使用微信官方组件完善头像和昵称</text>
+
+      <view class="profile-auth-row">
+        <view class="profile-auth-copy">
+          <text class="profile-auth-title">头像</text>
+          <text class="profile-auth-desc">{{loginAvatar ? '已选择微信头像' : '点击右侧头像选择'}}</text>
+        </view>
+        <button class="profile-avatar-button" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar" aria-label="选择微信头像">
+          <image class="profile-avatar-preview" src="{{loginAvatar || '/assets/default-avatar.png'}}" mode="aspectFill" />
+        </button>
+      </view>
+
+      <view class="profile-nickname-shell profile-auth-row">
+        <view class="profile-auth-copy">
+          <text class="profile-auth-title">昵称</text>
+          <text class="profile-auth-desc">用于展示给商家和客服</text>
+        </view>
+        <input class="profile-nickname-input" type="nickname" value="{{loginNickname}}" placeholder="微信昵称" placeholder-class="profile-input-placeholder" bindinput="onNicknameInput" bindblur="onNicknameBlur" />
+      </view>
+
+      <button class="wechat-login-btn {{loginLoading ? 'disabled' : ''}}" disabled="{{loginLoading}}" bindtap="handleWechatLogin">
+        {{loginLoading ? '登录中...' : '微信登录'}}
+      </button>
+    </view>
+  </view>
+
+  <!-- 已登录 -->
+  <view wx:if="{{isLoggedIn && userInfo}}" class="profile-wrap">
+
+    <!-- 头部蓝色区域 -->
+    <view class="header-bg" bindtap="goEditProfile">
+      <image class="avatar" src="{{userInfo.avatar}}" mode="aspectFill" />
+      <view class="user-meta">
+        <text class="nickname">{{userInfo.nickname}}</text>
+        <text class="phone">{{userInfo.phone}}</text>
+      </view>
+      <text class="header-arrow">›</text>
+    </view>
+
+    <!-- 统计卡片 -->
+    <view class="stats-card">
+      <view class="stat-item">
+        <text class="stat-num">{{stats.favoritesCount}}</text>
+        <text class="stat-label">我的收藏</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item" bindtap="goCart">
+        <text class="stat-num">{{stats.cartCount || 0}}</text>
+        <text class="stat-label">购物车</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-num">{{stats.historyCount}}</text>
+        <text class="stat-label">浏览足迹</text>
+      </view>
+    </view>
+
+    <!-- 我的服务 -->
+    <view class="section-label">我的服务</view>
+    <view class="menu-group">
+      <view class="menu-item" bindtap="goFavorites">
+        <image class="menu-icon-img" src="/assets/icons/favorite-active.png" mode="aspectFit" />
+        <text class="menu-text">我的收藏</text>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-divider"></view>
+      <view class="menu-item" bindtap="goCart">
+        <image class="menu-icon-img" src="/assets/icons/cart-active.png" mode="aspectFit" />
+        <text class="menu-text">我的购物车</text>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-divider"></view>
+      <view class="menu-item" bindtap="goHistory">
+        <image class="menu-icon-img" src="/assets/icons/history-active.png" mode="aspectFit" />
+        <text class="menu-text">浏览足迹</text>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-divider"></view>
+      <view class="menu-item" bindtap="goConversations">
+        <image class="menu-icon-img" src="/assets/icons/message-active.png" mode="aspectFit" />
+        <text class="menu-text">我的消息</text>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-divider"></view>
+      <view class="menu-item" bindtap="goHelp">
+        <image class="menu-icon-img" src="/assets/icons/help-active.png" mode="aspectFit" />
+        <text class="menu-text">帮助与客服</text>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+
+    <!-- 退出登录 -->
+    <view class="logout-btn" bindtap="logout">
+      <text class="logout-text">退出登录</text>
+    </view>
+
+  </view>
+
+</view>

@@ -1,0 +1,73 @@
+{
+  "pages": [
+    "pages/welcome/welcome",
+    "pages/index/index",
+    "pages/recommend/recommend",
+    "pages/cart/cart",
+    "pages/profile/profile",
+    "pages/listing-detail/listing-detail",
+    "pages/merchant-shop/merchant-shop",
+    "pages/edit-profile/edit-profile",
+    "pages/favorites/favorites",
+    "pages/history/history",
+    "pages/service-agreement/service-agreement",
+    "pages/privacy-policy/privacy-policy",
+    "pages/messages/messages",
+    "pages/chat/chat",
+    "pages/spu-detail/spu-detail",
+    "pages/search/search",
+    "pages/search-result/search-result"
+  ],
+  "window": {
+    "navigationBarTextStyle": "black",
+    "navigationStyle": "custom",
+    "backgroundColor": "#edf5ff"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#2f6df6",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "assets/icons/home.png",
+        "selectedIconPath": "assets/icons/home-active.png"
+      },
+      {
+        "pagePath": "pages/recommend/recommend",
+        "text": "AI客服",
+        "iconPath": "assets/icons/chat-bot.png",
+        "selectedIconPath": "assets/icons/chat-bot-active.png"
+      },
+      {
+        "pagePath": "pages/messages/messages",
+        "text": "消息",
+        "iconPath": "assets/icons/message.png",
+        "selectedIconPath": "assets/icons/message-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "assets/icons/profile.png",
+        "selectedIconPath": "assets/icons/profile-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "renderer": "skyline",
+  "rendererOptions": {
+    "skyline": {
+      "defaultDisplayBlock": true,
+      "defaultContentBox": true,
+      "tagNameStyleIsolation": "legacy",
+      "disableABTest": true,
+      "sdkVersionBegin": "3.0.0",
+      "sdkVersionEnd": "15.255.255"
+    }
+  },
+  "componentFramework": "glass-easel",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

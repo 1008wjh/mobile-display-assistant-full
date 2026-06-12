@@ -1,0 +1,43 @@
+<!--pages/search/search.wxml-->
+<view class="page">
+  <view style="height: {{navBarHeight}}px;"></view>
+
+  <view class="search-bar">
+    <view class="search-input-wrap">
+      <image class="search-icon-img" src="/assets/icons/search.png" mode="aspectFit" />
+      <input
+        class="search-input"
+        placeholder="搜索手机型号、配置、成色"
+        placeholder-class="search-placeholder"
+        value="{{keyword}}"
+        bindinput="onSearchInput"
+        bindconfirm="onSearchConfirm"
+        confirm-type="search"
+        focus="{{true}}"
+      />
+      <text wx:if="{{keyword}}" class="search-clear" bindtap="onSearchClear">✕</text>
+    </view>
+    <text class="cancel-btn" bindtap="goBack">取消</text>
+  </view>
+
+  <view class="search-panel" wx:if="{{historyList.length > 0}}">
+    <view class="panel-header">
+      <text class="panel-title">搜索历史</text>
+      <text class="panel-action" bindtap="clearHistory">清空</text>
+    </view>
+    <view class="history-list">
+      <view
+        class="history-item"
+        wx:for="{{historyList}}"
+        wx:key="*this"
+        data-keyword="{{item}}"
+        bindtap="onHistoryTap"
+      >{{item}}</view>
+    </view>
+  </view>
+
+  <view class="empty-history" wx:else>
+    <image class="empty-illustration" src="/assets/placeholders/empty-search.png" mode="aspectFit" />
+    <text class="empty-text">暂无搜索历史</text>
+  </view>
+</view>

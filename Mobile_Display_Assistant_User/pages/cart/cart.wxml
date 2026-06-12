@@ -1,0 +1,73 @@
+<view class="page-container">
+  
+  <view class="custom-nav" style="height: {{navHeight}}px;">
+    <view class="nav-left" style="top: {{navTop}}px; height: 32px;" bindtap="goBack">
+      <view class="back-icon"></view>
+    </view>
+    <view class="nav-title" style="top: {{navTop}}px; line-height: 32px;">我的购物车</view>
+  </view>
+
+  <scroll-view scroll-y class="cart-list" style="padding-top: {{navHeight + 10}}px;">
+    
+    <view class="loading-tip" wx:if="{{loading}}">加载中...</view>
+    
+    <view class="empty-tip" wx:if="{{!loading && cartItems.length === 0}}">
+      <image class="empty-illustration" src="/assets/placeholders/empty-cart.png" mode="aspectFit" />
+      <text>购物车是空的</text>
+    </view>
+
+    <view class="cart-summary" wx:if="{{!loading && cartItems.length > 0}}">
+      <text class="summary-title">已选 {{totalCount}} 件</text>
+      <text class="summary-desc">可调整数量或删除不需要的商品</text>
+    </view>
+    
+    <block wx:for="{{cartItems}}" wx:key="id">
+      <view class="cart-card" bindtap="goToDetail" data-listingid="{{item.listingId}}">
+        
+        <view class="check-box" catchtap="toggleSelect" data-index="{{index}}">
+          <icon type="success" size="20" color="#2b63eb" wx:if="{{item.selected}}"></icon>
+          <view class="circle-uncheck" wx:else></view>
+        </view>
+
+        <view class="product-img">
+          <image wx:if="{{item.images.length > 0}}" src="{{item.images[0]}}" mode="aspectFill" class="product-image"></image>
+          <image wx:else class="product-image-placeholder" src="/assets/default-phone.png" mode="aspectFit" />
+        </view>
+
+        <view class="product-info">
+          <view class="title">{{item.name}}</view>
+          <view class="spec" wx:if="{{item.spec}}">{{item.spec}}</view>
+          
+          <view class="price-stepper">
+            <view class="price-wrap">
+              <text class="price-label">单价</text>
+              <text class="price">¥{{item.priceStr}}</text>
+            </view>
+            <view class="stepper" catchtap="preventBubble">
+              <view class="btn minus {{item.qty <= 1 ? 'disabled' : ''}}" catchtap="decreaseQty" data-index="{{index}}">-</view>
+              <view class="qty">{{item.qty}}</view>
+              <view class="btn plus" catchtap="increaseQty" data-index="{{index}}">+</view>
+            </view>
+          </view>
+        </view>
+
+      </view>
+    </block>
+  </scroll-view>
+
+  <view class="bottom-bar">
+    <view class="bar-left">
+      <view class="check-all" bindtap="toggleSelectAll">
+        <icon type="success" size="20" color="#2b63eb" wx:if="{{isAllSelected}}"></icon>
+        <view class="circle-uncheck" wx:else></view>
+        <text class="text-all">全选</text>
+      </view>
+      <text class="btn-delete" bindtap="deleteSelected">删除</text>
+    </view>
+    
+    <view class="total-wrapper">
+      <text class="total-label">合计</text>
+      <text class="total-price">¥{{totalPrice}}</text>
+    </view>
+  </view>
+</view>

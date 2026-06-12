@@ -1,0 +1,112 @@
+<!--pages/index/index.wxml-->
+<view class="page">
+  <!-- 状态栏占位 -->
+  <view style="height: {{navBarHeight}}px;"></view>
+
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <view class="search-input-wrap" bindtap="goSearch">
+      <image class="search-icon-img" src="/assets/icons/search.png" mode="aspectFit" />
+      <view class="search-input search-placeholder">搜索您想要的商品</view>
+    </view>
+  </view>
+
+  <!-- 类目横滑 -->
+  <scroll-view class="category-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+    <view class="category-list">
+      <view class="category-item {{currentCategoryId === null ? 'active' : ''}}" bindtap="onCategoryTap" data-id="null">全部</view>
+      <view
+        class="category-item {{currentCategoryId === item.id ? 'active' : ''}}"
+        wx:for="{{categoryList}}"
+        wx:key="id"
+        bindtap="onCategoryTap"
+        data-id="{{item.id}}"
+      >{{item.name}}</view>
+    </view>
+  </scroll-view>
+
+  <!-- 按类目分区展示 -->
+  <scroll-view
+    class="scrollarea"
+    scroll-y
+    enhanced
+    show-scrollbar="{{false}}"
+    refresher-enabled
+    refresher-triggered="{{refreshing}}"
+    bindrefresherrefresh="onRefresh"
+  >
+    <block wx:for="{{zones}}" wx:key="categoryId">
+      <block wx:if="{{currentCategoryId === null || currentCategoryId === item.categoryId}}">
+        <view class="zone-section">
+          <view class="zone-header">
+            <text class="zone-title">{{item.categoryName}}</text>
+          </view>
+
+          <!-- 有数据时显示瀑布流 -->
+          <block wx:if="{{item.leftItems.length > 0 || item.rightItems.length > 0}}">
+            <view class="waterfall">
+              <view class="waterfall-column">
+                <view
+                  class="spu-card"
+                  wx:for="{{item.leftItems}}"
+                  wx:for-item="spu"
+                  wx:key="id"
+                  bindtap="goSpuDetail"
+                  data-id="{{spu.id}}"
+                >
+                  <image class="spu-image" src="{{spu.imageUrl || '/assets/default-phone.png'}}" mode="aspectFill" />
+                  <view class="spu-info">
+                    <text class="spu-name">{{spu.name}}</text>
+                    <text class="spu-price" wx:if="{{spu.startingPrice || spu.price}}">¥{{spu.startingPrice || spu.price}}起</text>
+                    <text class="spu-price no-price" wx:else>暂无报价</text>
+                  </view>
+                </view>
+              </view>
+              <view class="waterfall-column">
+                <view
+                  class="spu-card"
+                  wx:for="{{item.rightItems}}"
+                  wx:for-item="spu"
+                  wx:key="id"
+                  bindtap="goSpuDetail"
+                  data-id="{{spu.id}}"
+                >
+                  <image class="spu-image" src="{{spu.imageUrl || '/assets/default-phone.png'}}" mode="aspectFill" />
+                  <view class="spu-info">
+                    <text class="spu-name">{{spu.name}}</text>
+                    <text class="spu-price" wx:if="{{spu.startingPrice || spu.price}}">¥{{spu.startingPrice || spu.price}}起</text>
+                    <text class="spu-price no-price" wx:else>暂无报价</text>
+                  </view>
+                </view>
+              </view>
+            </view>
+
+            <!-- 加载更多 -->
+            <view class="load-more" wx:if="{{item.hasMore}}">
+              <text wx:if="{{item.loadingMore}}" class="loading-text">加载中...</text>
+              <text wx:else class="load-more-btn" bindtap="loadMoreForZone" data-index="{{index}}">加载更多</text>
+            </view>
+            <view class="load-more" wx:else>
+              <text class="no-more">— 没有更多了 —</text>
+            </view>
+          </block>
+
+          <!-- 无数据时显示提示 -->
+          <view wx:else class="zone-empty">
+            <text class="zone-empty-text">暂无商品</text>
+          </view>
+        </view>
+      </block>
+    </block>
+
+    <!-- 无数据 -->
+    <view wx:if="{{!loading && zones.length === 0}}" class="empty-state">
+      <image class="empty-illustration" src="/assets/placeholders/empty-products.png" mode="aspectFit" />
+      <text class="empty-text">暂无货源</text>
+      <text class="empty-hint">稍后再来看看吧</text>
+    </view>
+
+    <!-- 加载中 -->
+    <view wx:if="{{loading}}" class="loading-tip">加载中...</view>
+  </scroll-view>
+</view>

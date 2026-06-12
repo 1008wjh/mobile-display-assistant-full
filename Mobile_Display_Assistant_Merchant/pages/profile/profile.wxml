@@ -1,0 +1,93 @@
+<view class="page">
+
+  <!-- 顶部蓝色背景区 -->
+  <view class="header">
+    <view class="header-inner">
+      <view class="user-row" bindtap="goToShopInfo">
+        <image class="avatar" src="{{userInfo.shopLogo || userInfo.avatar || '/assets/default-avatar.png'}}" mode="aspectFill" />
+        <view class="user-text">
+          <text class="shop-name">{{userInfo.shopName || '太和手机专营店'}}</text>
+          <text class="shop-id">ID: {{userInfo.id || '--'}}</text>
+        </view>
+      </view>
+      <view class="settings-btn" bindtap="goToSettings" aria-role="button" aria-label="设置">
+        <view class="settings-gear">
+          <view class="settings-tooth"></view>
+          <view class="settings-tooth"></view>
+          <view class="settings-tooth"></view>
+          <view class="settings-tooth"></view>
+          <view class="settings-tooth"></view>
+          <view class="settings-tooth"></view>
+          <view class="settings-tooth"></view>
+          <view class="settings-tooth"></view>
+          <view class="settings-ring"></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 悬浮数据看板 -->
+  <view class="dashboard">
+    <view class="dash-item" bindtap="goToInventory" data-status="1">
+      <text class="dash-num">{{stats.listedCount || 0}}</text>
+      <text class="dash-label">在售</text>
+    </view>
+    <view class="dash-divider"></view>
+    <view class="dash-item" bindtap="goToInventory" data-status="4">
+      <text class="dash-num">{{stats.pendingCount || 0}}</text>
+      <text class="dash-label">审核中</text>
+    </view>
+    <view class="dash-divider"></view>
+    <view class="dash-item" bindtap="goToInventory" data-status="5">
+      <text class="dash-num">{{stats.rejectedCount || 0}}</text>
+      <text class="dash-label">已驳回</text>
+    </view>
+  </view>
+
+  <!-- 卡片一：拓客与线索 -->
+  <view class="card">
+    <view class="card-title">拓客与线索</view>
+    <view class="list-item" bindtap="goToConsult">
+      <view class="item-left">
+        <image class="item-icon-img" src="/assets/icons/consult-active.png" mode="aspectFit" />
+        <text class="item-text">我的咨询记录</text>
+      </view>
+      <text class="arrow">></text>
+    </view>
+    <view class="list-item last" bindtap="onGeneratePoster">
+      <view class="item-left">
+        <image class="item-icon-img" src="/assets/icons/poster-active.png" mode="aspectFit" />
+        <text class="item-text">生成店铺海报</text>
+      </view>
+      <text class="arrow">></text>
+    </view>
+  </view>
+
+  <!-- 卡片二：店铺与服务 -->
+  <view class="card">
+    <view class="card-title">店铺与服务</view>
+    <view class="list-item" bindtap="goToShopInfo">
+      <view class="item-left">
+        <image class="item-icon-img" src="/assets/icons/shop-active.png" mode="aspectFit" />
+        <text class="item-text">店铺资料管理</text>
+      </view>
+      <text class="arrow">></text>
+    </view>
+    <view class="list-item" bindtap="goToSpuAudit">
+      <view class="item-left">
+        <image class="item-icon-img" src="/assets/icons/inventory-active.png" mode="aspectFit" />
+        <text class="item-text">我的新机型审核</text>
+      </view>
+      <text class="arrow">></text>
+    </view>
+    <view class="list-item last" bindtap="contactAdmin">
+      <view class="item-left">
+        <image class="item-icon-img" src="/assets/icons/support-active.png" mode="aspectFit" />
+        <text class="item-text">联系我们</text>
+      </view>
+      <text class="arrow">></text>
+    </view>
+  </view>
+
+  <view class="footer-text">Taihe Merchant © 2026</view>
+</view>

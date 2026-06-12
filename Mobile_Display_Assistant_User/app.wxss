@@ -1,0 +1,77 @@
+/** app.wxss **/
+page {
+  --brand-blue: #2f6df6;
+  --brand-blue-deep: #1d4ed8;
+  --brand-blue-soft: #eaf2ff;
+  --brand-blue-mist: #f3f8ff;
+  --brand-ink: #0f172a;
+  --brand-line: rgba(47, 109, 246, 0.12);
+  --price-red: #d8332a;
+  --success-green: #2f9b63;
+  --warning-amber: #d97706;
+  --danger-red: #ef4444;
+  --surface: rgba(255, 255, 255, 0.92);
+  --surface-glass: rgba(255, 255, 255, 0.74);
+  --surface-solid: #ffffff;
+  --text-main: #111827;
+  --text-sub: #526174;
+  --text-muted: #8a96a8;
+  --hairline: rgba(47, 109, 246, 0.1);
+  --radius-card: 28rpx;
+  --radius-control: 24rpx;
+  --shadow-soft: 0 18rpx 46rpx rgba(31, 78, 154, 0.1);
+  --shadow-float: 0 24rpx 70rpx rgba(31, 78, 154, 0.14);
+  background:
+    radial-gradient(circle at 78% 0%, rgba(111, 160, 255, 0.18) 0, rgba(111, 160, 255, 0) 360rpx),
+    linear-gradient(180deg, #f7fbff 0%, #edf5ff 100%);
+  color: var(--text-main);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+button::after {
+  border: none;
+}
+
+button,
+input,
+textarea {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+}
+
+.ios-card {
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  border: 1rpx solid var(--brand-line);
+  box-shadow: var(--shadow-soft);
+  box-sizing: border-box;
+}
+
+.ios-glass {
+  background: var(--surface-glass);
+  border: 1rpx solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 24rpx 70rpx rgba(55, 94, 148, 0.18),
+    inset 0 1rpx 0 rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+}
+
+.ios-pressable {
+  transition: transform 160ms ease, opacity 160ms ease, background-color 160ms ease;
+}
+
+.ios-pressable:active {
+  opacity: 0.82;
+  transform: scale(0.985);
+}
+
+.container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 200rpx 0;
+  box-sizing: border-box;
+}
